@@ -5,7 +5,7 @@ import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/dialogs/dialogs_zonas.dart';
 import 'package:enrutador/views/widgets/list_zona_widget.dart';
 import 'package:enrutador/views/widgets/sliding_cards/slide_general.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';

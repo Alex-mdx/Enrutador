@@ -1,7 +1,7 @@
 import 'package:enrutador/models/pendiente_model.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/views/widgets/sliding_cards/slide_general.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';

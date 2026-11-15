@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class CarteraModel {
@@ -47,7 +49,7 @@ class CarteraModel {
       activo: json["activo"],
       fechaCreado: DateTime.parse(json["fecha_creado"]),
       fechaActualizado: DateTime.parse(json["fecha_actualizado"]),
-      contactos: List<String>.from(json["contactos"].map((x) => x)));
+      contactos: parseContactos(json["contactos"]));
 
   Map<String, dynamic> toJson() => {
         "codigo": codigo,
@@ -57,7 +59,7 @@ class CarteraModel {
         "activo": activo,
         "fecha_creado": fechaCreado.toIso8601String(),
         "fecha_actualizado": fechaActualizado.toIso8601String(),
-        "contactos": contactos
+        "contactos": jsonEncode(contactos)
       };
 
   Map<String, dynamic> toFirestore() => {
@@ -70,4 +72,20 @@ class CarteraModel {
         "fecha_actualizado": Timestamp.fromDate(fechaActualizado),
         "contactos": contactos
       };
+}
+
+List<String> parseContactos(dynamic raw) {
+  if (raw == null) return [];
+  if (raw is List) {
+    return raw.map((e) => e.toString()).toList();
+  }
+  if (raw is String) {
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.map((e) => e.toString()).toList();
+      }
+    } catch (_) {}
+  }
+  return [];
 }

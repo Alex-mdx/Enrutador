@@ -5,12 +5,14 @@ import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:enrutador/controllers/cartera_controller.dart';
 import 'package:enrutador/controllers/fireController/cartera_fire.dart';
+import 'package:enrutador/models/contacto_model.dart';
+import 'package:enrutador/models/referencia_model.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
 import 'package:enrutador/utilities/textos.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/widgets/extras/card_contacto_download.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:enrutador/models/cartera_model.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:path_provider/path_provider.dart';
@@ -44,48 +46,57 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
 
   CarteraModel? carteraLocal;
 
+  List<ContactoModelo> contactoLocal = [];
+  List<ReferenciaModelo> refLocal = [];
+
   @override
   void initState() {
     super.initState();
     cartera = widget.cartera;
-    if (cartera == null && !widget.propio) {
+    if (widget.propio) {
       _cargarCarteraArchivo();
     }
   }
 
   Future<void> _cargarCarteraArchivo() async {
-    setState(() {
-      cargandoArchivo = true;
-    });
+    setState(() => cargandoArchivo = true);
     try {
       final directory = await getApplicationDocumentsDirectory();
       final file = File('${directory.path}/cartera.json');
 
-      if (await file.exists()) {
-        final content = await file.readAsString();
-        datas = jsonDecode(content);
-
-        if (datas!.containsKey("cartera")) {
-          final carteraData = datas!["cartera"];
-          final model =
-              CarteraModel.fromJson(Map<String, dynamic>.from(carteraData));
-          if (mounted) {
-            setState(() {
-              carteraLocal = model;
-            });
-          }
-        }
-      } else {
+      if (!await file.exists()) {
         log("No se encontró archivo de cartera");
+        return;
       }
+
+      final json =
+          jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+      datas = json;
+
+      final carteras = json["cartera"] as List<dynamic>?;
+      final contactos = json["contactos"] as List<dynamic>?;
+      final referencias = json["referencias"] as List<dynamic>?;
+
+      log("${contactos?.length}");
+      log("${referencias?.length}");
+
+      if (mounted) {
+        setState(() {
+          carteraLocal = (carteras != null && carteras.isNotEmpty)
+              ? CarteraModel.fromJson(carteras.first)
+              : null;
+          contactoLocal =
+              contactos?.map((e) => ContactoModelo.fromJson(e)).toList() ?? [];
+          refLocal =
+              referencias?.map((e) => ReferenciaModelo.fromJson(e)).toList() ??
+                  [];
+        });
+      }
+      setState(() => cargandoArchivo = false);
     } catch (e) {
       log("Error al cargar cartera.json: $e");
     } finally {
-      if (mounted) {
-        setState(() {
-          cargandoArchivo = false;
-        });
-      }
+      if (mounted) setState(() => cargandoArchivo = false);
     }
   }
 
@@ -95,7 +106,8 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
     return Dialog(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
       AppBar(
-          title: Text("Cartera${kDebugMode ? "\n${cartera?.codigo}" : ""}"),
+          title: Text(
+              "Cartera${kDebugMode ? "\n${cartera?.codigo} - ${contactoLocal.length}" : ""}"),
           actions: [
             if (cartera != null)
               OverflowBar(spacing: 0, children: [
@@ -108,9 +120,10 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
                                 child: PinWidget(
                                     pin: cartera!.codigo.toString(),
                                     lenght: 5,
-                                    onCompleted: (p0) {
+                                    onCompleted: (p0) async {
                                       if (p0 == cartera?.codigo.toString()) {
                                         var temp = cartera?.copyWith(activo: 1);
+                                        await CarteraController.update(temp!);
                                         showToast(
                                             "Cartera escaneada exitosamente");
                                         setState(() {
@@ -195,50 +208,6 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
       Padding(
           padding: EdgeInsets.all(8.sp),
           child: Column(children: [
-            /* IconButton.filledTonal(
-                onLongPress: () {
-                  Dialogs.showMorph(
-                      title: "Eliminar",
-                      description: "¿Estas seguro de eliminar la cartera?",
-                      loadingTitle: "Eliminando",
-                      onAcceptPressed: () async {
-                        try {
-                          final directory =
-                              await getApplicationDocumentsDirectory();
-                          final file = File('${directory.path}/cartera.json');
-
-                          await file.delete();
-                          var result = await file.exists();
-                          if (result) {
-                            showToast("Error al eliminar la cartera");
-                          } else {
-                            showToast("Cartera eliminada exitosamente");
-                          }
-                        } catch (e) {
-                          log(e.toString());
-                          showToast("Error al eliminar la cartera");
-                        } finally {
-                          Navigation.pop();
-                        }
-                      });
-                },
-                iconSize: 20.sp,
-                onPressed: () async {
-                  await _cargarCarteraArchivo();
-                  if (datas == null) {
-                    showToast(
-                        "No se encontro algun archivo para extraer de la cartera");
-                  } else {
-                    showToast("Archivo de cartera local encontrada");
-                  }
-                },
-                icon: cargandoArchivo
-                    ? CircularProgressIndicator.adaptive()
-                    : datas == null
-                        ? Icon(LineIcons.folderOpenAlt,
-                            color: ThemaMain.darkGrey)
-                        : Icon(LineIcons.fileAlt, color: ThemaMain.green)),
-            Divider(), */
             cartera?.activo == null && !widget.propio
                 ? Text("No se encontro ninguna cartera",
                     style: TextStyle(
@@ -289,10 +258,14 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
                                         var item = cartera!.contactos[index];
                                         return CardContactoDownload(
                                             contact: item,
-                                            contactoTemp: [],
-                                            refreshContactos: (p0) {},
+                                            contactoTemp: contactoLocal,
+                                            refreshContactos: (p0) =>
+                                                setState(() {
+                                                  contactoLocal = p0;
+                                                }),
                                             index: index,
                                             cargaContact: cargaContacto,
+                                            findServidor: true,
                                             setCargaContact: (p0) =>
                                                 setState(() {
                                                   cargaContacto = p0;

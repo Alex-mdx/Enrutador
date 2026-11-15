@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter_barcode_scanner_plus/flutter_barcode_scanner_plus.dart';
 import 'package:flutter_doc_scanner/flutter_doc_scanner.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:insta_assets_picker/insta_assets_picker.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sizer/sizer.dart';

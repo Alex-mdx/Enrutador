@@ -1,6 +1,6 @@
 import 'package:enrutador/models/tipos_model.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:sizer/sizer.dart';

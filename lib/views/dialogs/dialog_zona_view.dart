@@ -3,7 +3,7 @@ import 'package:enrutador/models/zona_model.dart';
 import 'package:enrutador/utilities/preferences.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/widgets/list_zona_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sizer/sizer.dart';
 
 class DialogZonaView extends StatefulWidget {

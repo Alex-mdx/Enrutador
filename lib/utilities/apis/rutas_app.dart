@@ -11,7 +11,7 @@ import 'package:enrutador/views/tipos_view.dart';
 import 'package:enrutador/views/users_view.dart';
 import 'package:enrutador/views/widgets/extras/notas_builder.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../views/account_view.dart';
 import '../../views/cartera_view.dart';
 import '../../views/home_view.dart';

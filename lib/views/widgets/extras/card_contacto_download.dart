@@ -1,6 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:flutter/material.dart';
+import 'package:enrutador/utilities/services/dialog_services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:m3e_core/m3e_core.dart';
 import 'package:oktoast/oktoast.dart';
@@ -18,6 +19,7 @@ class CardContactoDownload extends StatefulWidget {
   final int index;
   final bool cargaContact;
   final Function(bool) setCargaContact;
+  final bool findServidor;
 
   const CardContactoDownload(
       {super.key,
@@ -26,7 +28,8 @@ class CardContactoDownload extends StatefulWidget {
       required this.refreshContactos,
       required this.index,
       required this.cargaContact,
-      required this.setCargaContact});
+      required this.setCargaContact,
+      this.findServidor = false});
 
   @override
   State<CardContactoDownload> createState() => _CardContactoDownloadState();
@@ -34,6 +37,36 @@ class CardContactoDownload extends StatefulWidget {
 
 class _CardContactoDownloadState extends State<CardContactoDownload> {
   bool _isLoadingThis = false;
+
+  Future<void> servidorFind(int idTemp, String empleadoTemp) async {
+    setState(() {
+      _isLoadingThis = true;
+      widget.setCargaContact(true);
+    });
+    try {
+      List<Filter> filtro = [];
+      filtro.add(Filter.and(Filter("id", isEqualTo: idTemp),
+          Filter("empleado_id", isEqualTo: empleadoTemp)));
+      var temp =
+          (await ContactoFire.getItemPersonalizado(filters: filtro, max: 1))
+              .firstOrNull;
+      if (temp != null) {
+        widget.contactoTemp.add(temp);
+        widget.refreshContactos(widget.contactoTemp);
+      } else {
+        showToast("No se encontro el contacto");
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isLoadingThis = false;
+          widget.setCargaContact(false);
+        });
+      } else {
+        widget.setCargaContact(false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,32 +89,15 @@ class _CardContactoDownloadState extends State<CardContactoDownload> {
                               (element.empleadoId == empleadoTemp)),
                           compartir: true)));
             } else {
-              setState(() {
-                _isLoadingThis = true;
-                widget.setCargaContact(true);
-              });
-              try {
-                List<Filter> filtro = [];
-                filtro.add(Filter.and(Filter("id", isEqualTo: idTemp),
-                    Filter("empleado_id", isEqualTo: empleadoTemp)));
-                var temp = (await ContactoFire.getItemPersonalizado(
-                        filters: filtro, max: 1))
-                    .firstOrNull;
-                if (temp != null) {
-                  widget.contactoTemp.add(temp);
-                  widget.refreshContactos(widget.contactoTemp);
-                } else {
-                  showToast("No se encontro el contacto");
-                }
-              } finally {
-                if (mounted) {
-                  setState(() {
-                    _isLoadingThis = false;
-                    widget.setCargaContact(false);
-                  });
-                } else {
-                  widget.setCargaContact(false);
-                }
+              if (widget.findServidor) {
+                await Dialogs.showMorph(
+                    title: "Buscar",
+                    description: "¿Desea buscar el contacto en el servidor?",
+                    loadingTitle: "Espere un momento...",
+                    onAcceptPressed: (contex) async =>
+                        await servidorFind(idTemp, empleadoTemp));
+              } else {
+                await servidorFind(idTemp, empleadoTemp);
               }
             }
           } else {
@@ -89,7 +105,11 @@ class _CardContactoDownloadState extends State<CardContactoDownload> {
           }
         },
         child: Card.filled(
-            color: widget.cargaContact ? ThemaMain.darkGrey : null,
+            color: exist
+                ? null
+                : widget.cargaContact
+                    ? ThemaMain.darkGrey
+                    : ThemaMain.grey,
             child: Center(
                 child: _isLoadingThis
                     ? M3ELoadingIndicator(

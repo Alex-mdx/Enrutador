@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/models/contacto_model.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sizer/sizer.dart';
 import 'package:sticky_grouped_list/sticky_grouped_list.dart';
 
@@ -272,8 +272,10 @@ class _ContactosViewState extends State<ContactosView> {
                       onSelected: (p0) {
                         setState(() {
                           if (p0 == true) {
-                            selects
-                                .add("${contacto.id}-${contacto.empleadoId}");
+                            if (contacto.empleadoId != null) {
+                              selects
+                                  .add("${contacto.id}-${contacto.empleadoId}");
+                            }
                           } else {
                             selects.remove(
                                 "${contacto.id}-${contacto.empleadoId}");

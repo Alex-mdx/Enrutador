@@ -3,7 +3,7 @@ import 'package:enrutador/controllers/fireController/contacto_fire.dart';
 import 'package:enrutador/models/contacto_model.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/widgets/sliding_cards/tarjeta_contacto_detalle.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:sizer/sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';

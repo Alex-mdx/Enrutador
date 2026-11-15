@@ -8,7 +8,7 @@ import 'package:enrutador/utilities/share_fun.dart';
 import 'package:enrutador/utilities/textos.dart';
 import 'package:enrutador/utilities/theme/theme_app.dart';
 import 'package:enrutador/views/widgets/visualizador_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:badges/badges.dart' as bd;
 import 'package:get/get.dart';
 import 'package:line_icons/line_icons.dart';

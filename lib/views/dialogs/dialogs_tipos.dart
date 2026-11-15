@@ -3,7 +3,7 @@ import 'package:enrutador/models/tipos_model.dart';
 import 'package:enrutador/utilities/services/dialog_services.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
 import 'package:enrutador/views/dialogs/dialog_icon_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_material_color_picker/flutter_material_color_picker.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:sizer/sizer.dart';

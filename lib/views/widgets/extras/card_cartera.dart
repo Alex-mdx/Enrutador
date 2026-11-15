@@ -6,7 +6,7 @@ import 'package:enrutador/controllers/fireController/contacto_fire.dart';
 import 'package:enrutador/utilities/services/dialog_services.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/widgets/extras/card_qr_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sizer/sizer.dart';
@@ -91,7 +91,7 @@ class CardCartera extends StatelessWidget {
                               await Dialogs.showMorph(
                                   title: "Descargar en servidor",
                                   description:
-                                      "No se encontraron los contactos de manera local, desea descargarlo desde el servidor\nEste proceso tomara unos minutos segun el numero de contactos ingresados",
+                                      "No se encontraron los contactos de manera local, ¿Desea descargarlo desde el servidor?\nEste proceso tomara unos minutos segun el numero de contactos ingresados",
                                   loadingTitle:
                                       "Descargando\nTomara unos minutos",
                                   onAcceptPressed: (context) async {
@@ -111,8 +111,8 @@ class CardCartera extends StatelessWidget {
                                               descending: true,
                                               max: 1,
                                               orderBy: "nombre_completo");
-                                      listTemp = list;
-                                      listRef = ref;
+                                      listTemp.addAll(list);
+                                      listRef.addAll(ref);
                                     }
                                     aceptar = true;
                                   });

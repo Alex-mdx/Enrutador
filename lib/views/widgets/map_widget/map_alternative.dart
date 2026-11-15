@@ -1,10 +1,13 @@
+import 'dart:developer';
+
+import 'package:enrutador/controllers/cartera_controller.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/preferences.dart';
 import 'package:enrutador/utilities/theme/theme_app.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/dialogs/dialog_cartera_view.dart';
 import 'package:enrutador/views/dialogs/dialog_enrutamiento.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
@@ -40,9 +43,15 @@ class _MapAlternativeState extends State<MapAlternative> {
             mainAxisSize: MainAxisSize.min,
             children: [
               InkWell(
-                  onTap: () => showDialog(
-                      context: context,
-                      builder: (context) => DialogCarteraView(cartera: null)),
+                  onTap: () async {
+                    var temp = await CarteraController.getItemEmpleadoTo(
+                        empleado: Preferences.empleadoIdVis);
+                    log("$temp");
+                    showDialog(
+                        context: context,
+                        builder: (context) => DialogCarteraView(
+                            cartera: temp.firstOrNull, propio: true));
+                  },
                   child: Container(
                       decoration: BoxDecoration(
                           color: ThemaMain.dialogbackground,

@@ -3,7 +3,7 @@ import 'package:enrutador/controllers/fireController/referencia_fire.dart';
 import 'package:enrutador/models/referencia_model.dart';
 import 'package:enrutador/views/widgets/extras/chip_referencia.dart';
 import 'package:enrutador/views/widgets/sliding_cards/slide_general.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:sizer/sizer.dart';

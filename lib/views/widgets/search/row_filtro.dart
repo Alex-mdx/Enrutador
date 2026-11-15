@@ -9,7 +9,7 @@ import 'package:enrutador/utilities/preferences.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
 import 'package:enrutador/views/widgets/list_estado_widget.dart';
 import 'package:enrutador/views/widgets/list_tipo_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/utils.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:m3e_core/m3e_core.dart';

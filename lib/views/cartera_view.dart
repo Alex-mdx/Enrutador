@@ -1,14 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:enrutador/views/dialogs/dialog_cartera_view.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
-import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
 
 import '../controllers/fireController/cartera_fire.dart';
 import '../models/cartera_model.dart';
 import '../models/usuario_model.dart';
-import '../utilities/main_provider.dart';
 import '../utilities/theme/theme_color.dart';
 import 'widgets/extras/card_cartera.dart';
 
@@ -52,7 +50,6 @@ class _CarteraViewState extends State<CarteraView> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<MainProvider>(context);
     return Scaffold(
         appBar: AppBar(
             title: Text("Carteras",

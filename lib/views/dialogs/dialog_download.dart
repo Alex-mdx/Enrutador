@@ -11,7 +11,7 @@ import 'package:enrutador/utilities/theme/theme_app.dart';
 import 'package:enrutador/utilities/trans_fun.dart';
 import 'package:enrutador/views/widgets/sliding_cards/slide_general.dart';
 import 'package:enrutador/views/widgets/sliding_cards/tarjeta_contacto_detalle.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:input_quantity/input_quantity.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';

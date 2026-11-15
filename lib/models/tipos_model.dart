@@ -1,6 +1,6 @@
 import 'package:enrutador/utilities/funcion_parser.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TiposModelo {
   int? id;

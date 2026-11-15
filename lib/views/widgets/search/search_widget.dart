@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:animated_hint_textfield/animated_hint_textfield.dart';
+import 'package:animated_hint_textfield/animated_hint_textfield.dart' as anim;
 import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/models/geo_names_model.dart';
 import 'package:enrutador/models/what_3_words_model.dart';
@@ -130,17 +130,18 @@ class _SearchWidgetState extends State<SearchWidget> {
         child: Column(spacing: 0, children: [
           Container(
               decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(borderRadius),
+                  borderRadius: BorderRadius.vertical(
+                      bottom: Radius.circular(borderRadius)),
                   boxShadow: [
                     BoxShadow(
-                        color: Colors.black.withAlpha(20),
+                        color: ThemaMain.black.withAlpha(25),
                         blurRadius: 5,
                         offset: Offset(4, 4))
                   ]),
               width: 100.w,
               child: Column(children: [
-                AnimatedTextField(
-                    animationType: Animationtype.slideReversed,
+                anim.AnimatedTextField(
+                    animationType: anim.Animationtype.slideReversed,
                     animationDuration: Duration(seconds: 4),
                     style: TextStyle(fontSize: 16.sp),
                     focusNode: foc,
@@ -156,6 +157,10 @@ class _SearchWidgetState extends State<SearchWidget> {
                             })),
                     decoration: InputDecoration(
                         fillColor: ThemaMain.second,
+                        filled: true,
+                        border: OutlineInputBorder(
+                            borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(borderRadius))),
                         suffixIcon:
                             buscarController.text.removeAllWhitespace.isNotEmpty
                                 ? buscar
@@ -170,8 +175,10 @@ class _SearchWidgetState extends State<SearchWidget> {
                                         icon: Icon(Icons.send_rounded,
                                             color: ThemaMain.green))
                                 : null,
-                        prefixIcon: AnimatedCrossFade(firstCurve: Curves.easeIn,secondCurve: Curves.easeOut,
-                            alignment: AlignmentGeometry.center,
+                        prefixIcon: AnimatedCrossFade(
+                            firstCurve: Curves.easeIn,
+                            secondCurve: Curves.easeOut,
+                            alignment: Alignment.center,
                             firstChild: IconButton(
                                 iconSize: 22.sp,
                                 onPressed: () {
@@ -192,13 +199,10 @@ class _SearchWidgetState extends State<SearchWidget> {
                                 padding: EdgeInsets.only(left: 2.w, top: 1.h),
                                 child: Icon(Icons.search_rounded,
                                     size: 22.sp, color: ThemaMain.primary)),
-                            crossFadeState: buscarController
-                                    .text.removeAllWhitespace.isNotEmpty
-                                ? CrossFadeState.showFirst
-                                : CrossFadeState.showSecond,
+                            crossFadeState:
+                                buscarController.text.removeAllWhitespace.isNotEmpty ? CrossFadeState.showFirst : CrossFadeState.showSecond,
                             duration: Durations.medium1),
-                        contentPadding:
-                            EdgeInsets.symmetric(horizontal: 2.w, vertical: 1.h)),
+                        contentPadding: EdgeInsets.symmetric(horizontal: 2.w, vertical: 1.h)),
                     hintTextStyle: TextStyle(fontSize: 15.sp, fontStyle: FontStyle.italic),
                     hintTexts: [
                       'Nombre ej: Maria, Angela, Ana',
@@ -254,7 +258,8 @@ class _SearchWidgetState extends State<SearchWidget> {
                   }))),
       FutureBuilder(
           future: ContactoController.buscar(
-              Textos.normalizar(buscarController.text), Preferences.contactosMax),
+              Textos.normalizar(buscarController.text),
+              Preferences.contactosMax),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
               return Container(

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:sqflite/sqflite.dart' as sql;
 
 import '../models/cartera_model.dart';
@@ -33,10 +35,17 @@ class CarteraController {
 
   static Future<void> update(CarteraModel data) async {
     final db = await database();
-    await db.update(nombreDB, data.toJson(),
-        where: "uuid = ?",
-        whereArgs: [data.uuid],
-        conflictAlgorithm: sql.ConflictAlgorithm.replace);
+    var temp = await getItem(uuid: data.uuid);
+    if (temp == null) {
+      await insert(data);
+      log("cartera.update ingreso nuevo");
+    } else {
+      await db.update(nombreDB, data.toJson(),
+          where: "uuid = ?",
+          whereArgs: [data.uuid],
+          conflictAlgorithm: sql.ConflictAlgorithm.replace);
+      log("cartera.update: actualizo");
+    }
   }
 
   static Future<List<CarteraModel>> getItemEmpleadoTo(

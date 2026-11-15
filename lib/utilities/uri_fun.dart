@@ -87,9 +87,7 @@ class UriFun {
           final fileName = "cartera.json";
           final file = File('${directory.path}/$fileName');
 
-          Map<String, dynamic> carteraOnly = {"cartera": datas["cartera"]};
-
-          await file.writeAsString(jsonEncode(carteraOnly));
+          await file.writeAsString(jsonEncode(datas));
           showToast("Cartera guardada como archivo");
 
           provider.cargaDatos = false;
