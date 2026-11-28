@@ -263,22 +263,23 @@ class _ContactosViewState extends State<ContactosView> {
                       entrada: buscador.text,
                       contacto: contacto,
                       funContact: (p0) {},
-                      selected: selects
-                          .where((e) =>
-                              e.split("-")[0] ==
-                                  (contacto.id ?? -1).toString() &&
-                              e.split("-")[1] == contacto.empleadoId)
-                          .isNotEmpty,
+                      selected: contacto.empleadoId != null &&
+                          selects
+                              .where((e) =>
+                                  e.split("-")[0] ==
+                                      (contacto.id ?? -1).toString() &&
+                                  e.split("-")[1] == contacto.empleadoId)
+                              .isNotEmpty,
                       onSelected: (p0) {
                         setState(() {
-                          if (p0 == true) {
-                            if (contacto.empleadoId != null) {
+                          if (contacto.empleadoId != null) {
+                            if (p0 == true) {
                               selects
                                   .add("${contacto.id}-${contacto.empleadoId}");
+                            } else {
+                              selects.remove(
+                                  "${contacto.id}-${contacto.empleadoId}");
                             }
-                          } else {
-                            selects.remove(
-                                "${contacto.id}-${contacto.empleadoId}");
                           }
                         });
                       },
@@ -289,18 +290,21 @@ class _ContactosViewState extends State<ContactosView> {
                   entrada: buscador.text,
                   contacto: contacto,
                   funContact: (p0) {},
-                  selected: selects
-                      .where((e) =>
-                          e.split("-")[0] == (contacto.id ?? -1).toString() &&
-                          e.split("-")[1] == contacto.empleadoId)
-                      .isNotEmpty,
+                  selected: contacto.empleadoId != null &&
+                      selects
+                          .where((e) =>
+                              e.split("-")[0] == (contacto.id ?? -1).toString() &&
+                              e.split("-")[1] == contacto.empleadoId)
+                          .isNotEmpty,
                   onSelected: (p0) {
                     setState(() {
-                      if (p0 == true) {
-                        selects.add("${contacto.id}-${contacto.empleadoId}");
-                      } else {
-                        selects.removeWhere((e) =>
-                            e == "${contacto.id}-${contacto.empleadoId}");
+                      if (contacto.empleadoId != null) {
+                        if (p0 == true) {
+                          selects.add("${contacto.id}-${contacto.empleadoId}");
+                        } else {
+                          selects.removeWhere((e) =>
+                              e == "${contacto.id}-${contacto.empleadoId}");
+                        }
                       }
                     });
                   },

@@ -3,6 +3,7 @@ import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:oktoast/oktoast.dart';
+import 'package:readmore/readmore.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../utilities/share_fun.dart';
@@ -60,18 +61,33 @@ class ListTipoWidget extends StatelessWidget {
                                             backgroundColor: ThemaMain.white,
                                             fontSize: 16.sp,
                                             fontWeight: FontWeight.bold)),
-                                    Text(
+                                    ReadMoreText(
                                         tipo.descripcion == "" ||
                                                 tipo.descripcion == null
                                             ? "No se incluyo descripcion"
                                             : tipo.descripcion!,
+                                        trimCollapsedText: " Leer mas",
+                                        trimExpandedText: " .Leer menos",
+                                        lessStyle: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontStyle: FontStyle.italic,
+                                            color: ThemaMain.darkBlue),
+                                        moreStyle: TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            color: ThemaMain.darkBlue),
+                                        trimMode: TrimMode.Line,
+                                        trimLines: 2,
                                         style: TextStyle(
                                             backgroundColor: ThemaMain.white,
                                             fontStyle: tipo.descripcion == "" ||
                                                     tipo.descripcion == null
-                                                ? FontStyle.italic
-                                                : FontStyle.normal,
-                                            fontSize: 16.sp))
+                                                ? FontStyle.normal
+                                                : FontStyle.italic,
+                                            fontWeight: FontWeight.normal,
+                                            fontSize: tipo.descripcion == "" ||
+                                                    tipo.descripcion == null
+                                                ? 16.sp
+                                                : 15.sp))
                                   ]))),
                       if (share)
                         IconButton.filledTonal(

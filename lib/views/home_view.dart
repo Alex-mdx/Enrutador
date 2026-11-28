@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:enrutador/controllers/fireController/fire_constants.dart';
 import 'package:enrutador/controllers/fireController/tip_fire.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/permisos.dart';
@@ -61,17 +62,18 @@ class _HomeViewState extends State<HomeView> {
                         "Enrutador${kDebugMode ? provider.internet : ""}",
                         style: TextStyle(fontSize: 18.sp)),
                     actions: [
-                      IconButton.filled(
-                          iconSize: 20.sp,
-                          onPressed: () async =>
-                              await Navigation.pushNamed(route: "tipHome"),
-                          icon: Icon(
-                              Preferences.tipsReaded.isNotEmpty
-                                  ? Icons.notifications_active
-                                  : Icons.notifications,
-                              color: Preferences.tipsReaded.isNotEmpty
-                                  ? ThemaMain.yellow
-                                  : ThemaMain.dialogbackground)),
+                      if (kDebugMode)
+                        IconButton.filled(
+                            iconSize: 20.sp,
+                            onPressed: () async =>
+                                await Navigation.pushNamed(route: "tipHome"),
+                            icon: Icon(
+                                Preferences.tipsReaded.isNotEmpty
+                                    ? Icons.notifications_active
+                                    : Icons.notifications,
+                                color: Preferences.tipsReaded.isNotEmpty
+                                    ? ThemaMain.yellow
+                                    : ThemaMain.dialogbackground)),
                       IconButton.filledTonal(
                           iconSize: 20.sp,
                           onPressed: () => showDialog(
@@ -165,13 +167,21 @@ class PaginadoState extends State<Paginado> {
       }
       widget.provider.internet = isConnected;
     });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      widget.provider.cargaTotalFirstLog =
+          (ModalRoute.of(context)?.settings.arguments as bool?) ?? false;
+      if (widget.provider.cargaTotalFirstLog) {
+        FireConstants().updateGlobal(widget.provider);
+      }
+    });
     widget.provider.logeo();
     Permisos.determinePosition();
     Permisos.phone();
 
     _positionSubscription =
-        Geolocator.getPositionStream(locationSettings: locationSettings)
-            .listen((Position? position) {
+        Geolocator.getPositionStream(locationSettings: locationSettings).listen(
+            (Position? position) {
       widget.provider.local = position;
       if (widget.provider.mapSeguir) {
         widget.provider.animaMap.centerOnPoint(

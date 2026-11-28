@@ -1,12 +1,10 @@
-import 'dart:developer';
-import 'package:enrutador/models/referencia_model.dart';
 import 'package:enrutador/views/dialogs/dialog_send_tip.dart';
 import 'package:enrutador/views/page/pdf_viewer.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:provider/provider.dart';
 import 'package:rive_animated_icon/rive_animated_icon.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../controllers/contacto_controller.dart';
@@ -17,7 +15,6 @@ import '../../../models/contacto_model.dart';
 import '../../../utilities/main_provider.dart';
 import '../../../utilities/pdf_fun.dart';
 import '../../../utilities/services/dialog_services.dart';
-import '../../../utilities/share_fun.dart';
 import '../../../utilities/theme/theme_color.dart';
 import 'package:badges/badges.dart' as bd;
 
@@ -147,7 +144,9 @@ class _MultiOpcionState extends State<MultiOpcion> {
                                                   height: 32.sp,
                                                   width: 32.sp,
                                                   strokeWidth: 10.sp),
-                                              Text("Sincronizar",
+                                              Text(
+                                                  "Sincronizar\n${widget.selects.length}/5",
+                                                  textAlign: TextAlign.center,
                                                   style: TextStyle(
                                                       fontSize: 14.sp,
                                                       fontWeight:
@@ -218,13 +217,15 @@ class _MultiOpcionState extends State<MultiOpcion> {
                                                 height: 32.sp,
                                                 width: 32.sp,
                                                 strokeWidth: 10.sp),
-                                            Text("Pendiente",
+                                            Text(
+                                                "Pendiente\n${widget.selects.length}/5",
+                                                textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                     fontSize: 14.sp,
                                                     fontWeight:
                                                         FontWeight.bold))
                                           ])))),
-                              InkWell(
+                              /* InkWell(
                                   onTap: () async {
                                     if (widget.selects.length <= 100) {
                                       List<ContactoModelo> temps = [];
@@ -288,30 +289,32 @@ class _MultiOpcionState extends State<MultiOpcion> {
                                                     fontSize: 14.sp,
                                                     fontWeight:
                                                         FontWeight.bold))
-                                          ])))),
-                              InkWell(
-                                  onTap: () async => showDialog(
-                                      context: context,
-                                      builder: (context) => DialogSendTip(
-                                          tips: widget.selects,
-                                          user: provider.usuario!)),
-                                  child: Card(
-                                      child: Padding(
-                                          padding: EdgeInsets.all(6.sp),
-                                          child: Column(children: [
-                                            RiveAnimatedIcon(
-                                                enableAbsorbPointer: true,
-                                                riveIcon: RiveIcon.bell,
-                                                color: ThemaMain.yellow,
-                                                height: 32.sp,
-                                                width: 32.sp,
-                                                strokeWidth: 10.sp),
-                                            Text("Tip",
-                                                style: TextStyle(
-                                                    fontSize: 14.sp,
-                                                    fontWeight:
-                                                        FontWeight.bold))
-                                          ])))),
+                                          ])))), */
+                              if (kDebugMode)
+                                InkWell(
+                                    onTap: () async => showDialog(
+                                        context: context,
+                                        builder: (context) => DialogSendTip(
+                                            tips: widget.selects,
+                                            user: provider.usuario!)),
+                                    child: Card(
+                                        child: Padding(
+                                            padding: EdgeInsets.all(6.sp),
+                                            child: Column(children: [
+                                              RiveAnimatedIcon(
+                                                  enableAbsorbPointer: true,
+                                                  riveIcon: RiveIcon.bell,
+                                                  color: ThemaMain.yellow,
+                                                  height: 32.sp,
+                                                  width: 32.sp,
+                                                  strokeWidth: 10.sp),
+                                              Text("Tip",
+                                                  textAlign: TextAlign.center,
+                                                  style: TextStyle(
+                                                      fontSize: 14.sp,
+                                                      fontWeight:
+                                                          FontWeight.bold))
+                                            ])))),
                               InkWell(
                                   onTap: () async {
                                     var file = await PDFFun.buildReporteVentas(
@@ -338,6 +341,7 @@ class _MultiOpcionState extends State<MultiOpcion> {
                                             width: 32.sp,
                                             strokeWidth: 10.sp),
                                         Text("Reporte",
+                                            textAlign: TextAlign.center,
                                             style: TextStyle(
                                                 fontSize: 14.sp,
                                                 fontWeight: FontWeight.bold))
@@ -361,7 +365,9 @@ class _MultiOpcionState extends State<MultiOpcion> {
                                                 height: 32.sp,
                                                 width: 32.sp,
                                                 strokeWidth: 10.sp),
-                                            Text("Cartera",
+                                            Text(
+                                                "Cartera\n${widget.selects.length}/90",
+                                                textAlign: TextAlign.center,
                                                 style: TextStyle(
                                                     fontSize: 14.sp,
                                                     fontWeight:

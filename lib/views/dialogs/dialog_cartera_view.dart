@@ -4,9 +4,12 @@ import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:enrutador/controllers/cartera_controller.dart';
+import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/controllers/fireController/cartera_fire.dart';
+import 'package:enrutador/controllers/referencias_controller.dart';
 import 'package:enrutador/models/contacto_model.dart';
 import 'package:enrutador/models/referencia_model.dart';
+import 'package:enrutador/utilities/services/dialog_services.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
 import 'package:enrutador/utilities/textos.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
@@ -208,7 +211,7 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
       Padding(
           padding: EdgeInsets.all(8.sp),
           child: Column(children: [
-            cartera?.activo == null && !widget.propio
+            (cartera == null || cartera?.activo == null) && !widget.propio
                 ? Text("No se encontro ninguna cartera",
                     style: TextStyle(
                         fontSize: 16.sp,
@@ -222,7 +225,30 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
                               badgeColor: cartera?.uuid == carteraLocal?.uuid
                                   ? ThemaMain.green
                                   : ThemaMain.yellow),
-                          onTap: () => showToast("${carteraLocal?.uuid}"),
+                          onTap: () async {
+                            if (cartera?.uuid == carteraLocal?.uuid) {
+                              await Dialogs.showMorph(
+                                  title: 'Refrescar cartera',
+                                  description:
+                                      'Se restablecera la cartera\nSe eliminara los datos locales de la cartera y se restablecera la vista para ingresar los datos desde 0',
+                                  loadingTitle: 'Refrescando',
+                                  onAcceptPressed: (context) async {
+                                    await CarteraController.deleteItem(
+                                        carteraLocal!.uuid);
+                                    final directory =
+                                        await getApplicationDocumentsDirectory();
+                                    final file =
+                                        File('${directory.path}/cartera.json');
+                                    await file.delete();
+                                    if (!await file.exists()) {
+                                      log("No se encontró archivo de cartera");
+                                      return;
+                                    }
+                                  });
+                            } else {
+                              showToast("No se encontro la cartera");
+                            }
+                          },
                           badgeContent: RiveAnimatedIcon(
                               riveIcon: carteraLocal == null
                                   ? RiveIcon.warning
@@ -309,10 +335,34 @@ class _DialogCarteraViewState extends State<DialogCarteraView> {
                                     fontWeight: FontWeight.bold))
                           ]),
                       ElevatedButton.icon(
-                          icon: Icon(Icons.upgrade,
-                              color: ThemaMain.green, size: 22.sp),
-                          onPressed: () {},
-                          label: Text("Actualizar",
+                          icon: Icon(Icons.save_alt,
+                              color: contactoLocal.isNotEmpty
+                                  ? ThemaMain.green
+                                  : ThemaMain.yellow,
+                              size: 22.sp),
+                          onPressed: () async {
+                            if (contactoLocal.isNotEmpty) {
+                              await Dialogs.showMorph(
+                                  title: "Importar Cartera",
+                                  description:
+                                      "¿Desea respaldar la cartera dentro de dispositivo?\nObtenga los contactos y referencias vinculadas",
+                                  loadingTitle: "Guardando",
+                                  onAcceptPressed: (context) async {
+                                    for (var element in contactoLocal) {
+                                      await ContactoController.update(element);
+                                    }
+                                    for (var element in refLocal) {
+                                      await ReferenciasController.update(
+                                          element);
+                                    }
+                                    showToast(
+                                        "Se importo la cartera correctamente");
+                                  });
+                            } else {
+                              showToast("No existen contactos que importar");
+                            }
+                          },
+                          label: Text("Importar",
                               style: TextStyle(
                                   fontSize: 16.sp,
                                   fontWeight: FontWeight.bold)))

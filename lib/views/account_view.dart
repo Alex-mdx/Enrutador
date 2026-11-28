@@ -42,7 +42,7 @@ class _AccountViewState extends State<AccountView> {
         appBar: AppBar(
             title: Text('Cuenta de Usuario', style: TextStyle(fontSize: 18.sp)),
             actions: [
-              IconButton(
+              /* IconButton(
                   onPressed: () async {
                     try {
                       showToast("Usuario guardado correctamente");
@@ -51,7 +51,7 @@ class _AccountViewState extends State<AccountView> {
                       log("Error completo: $e");
                     }
                   },
-                  icon: Icon(Icons.vaccines, color: ThemaMain.darkBlue))
+                  icon: Icon(Icons.vaccines, color: ThemaMain.darkBlue)) */
             ]),
         body: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -80,7 +80,7 @@ class _AccountViewState extends State<AccountView> {
                                       ?.data()["empleado_id"] !=
                                   null) {
                             Preferences.login = true;
-                            await Navigation.pushNamed(route: "home");
+                            await Navigation.pushNamed(route: "home",arguments: true);
                           }
                         },
                         icon: Icon(Icons.navigate_next_rounded,
@@ -88,7 +88,7 @@ class _AccountViewState extends State<AccountView> {
                             color: FirebaseAuth.instance.currentUser?.emailVerified == true &&
                                     snapshot.data?.docs.firstOrNull?.data()["empleado_id"] !=
                                         null
-                                ? ThemaMain.darkBlue
+                                ? ThemaMain.green
                                 : ThemaMain.yellow),
                         label: Text(
                             FirebaseAuth.instance.currentUser!.emailVerified == true &&

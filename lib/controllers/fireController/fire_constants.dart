@@ -1,5 +1,14 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:enrutador/controllers/estado_controller.dart';
+import 'package:enrutador/controllers/fireController/estado_fire.dart';
+import 'package:enrutador/controllers/fireController/roles_fire.dart';
+import 'package:enrutador/controllers/fireController/tipo_fire.dart';
+import 'package:enrutador/controllers/fireController/zona_fire.dart';
+import 'package:enrutador/controllers/roles_controller.dart';
+import 'package:enrutador/controllers/tipo_controller.dart';
+import 'package:enrutador/controllers/zonas_controller.dart';
 import 'package:enrutador/models/nota_model.dart';
+import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/map_fun.dart';
 import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
@@ -41,7 +50,8 @@ class FireConstants {
                     sqlContacto.empleadoEstado == empleado) &&
                 (sqlContacto.estado != null && sqlContacto.estado != -1))
             ? empleado
-            : sqlContacto.empleadoEstado,empleadoId: empleado,
+            : sqlContacto.empleadoEstado,
+        empleadoId: empleado,
         aceptadoEmpleado: empleado);
     debugPrint("empleadoEstado: ${data.empleadoEstado}");
     var result = await ContactoFire.sendItem(
@@ -88,7 +98,8 @@ class FireConstants {
                     sqlContacto.empleadoEstado == empleado) &&
                 (sqlContacto.estado != null && sqlContacto.estado != -1))
             ? empleado
-            : sqlContacto.empleadoEstado,empleadoId: empleado,
+            : sqlContacto.empleadoEstado,
+        empleadoId: empleado,
         aceptadoEmpleado: empleado);
     debugPrint("empleadoEstado: ${data.empleadoEstado}");
     referencia = referencia.map((e) => e.copyWith(estatus: 1)).toList();
@@ -119,5 +130,34 @@ class FireConstants {
     }
     await send();
     return true;
+  }
+
+  Future<bool> updateGlobal(MainProvider provider) async {
+    provider.cargaDatos = true;
+    provider.cargaLenght = 4;
+    provider.cargaProgress = 0;
+    var tempEst = await EstadoFire.getItems();
+    for (var element in tempEst) {
+      await EstadoController.insert(element);
+    }
+    provider.cargaProgress++;
+
+    var tempTip = await TipoFire.getItems();
+    for (var element in tempTip) {
+      await TipoController.insert(element);
+    }
+    provider.cargaProgress++;
+    var tempZon = await ZonasFire.getItems();
+    for (var element in tempZon) {
+      await ZonasController.insert(element);
+    }
+    provider.cargaProgress++;
+    var tempRol = await RolesFire.getItems();
+    for (var element in tempRol) {
+      await RolesController.insert(element);
+    }
+    provider.cargaProgress++;
+    provider.cargaDatos = false;
+    return false;
   }
 }

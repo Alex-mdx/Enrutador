@@ -55,19 +55,21 @@ class _MapSlidingState extends State<MapSliding> {
                       width: 100.w,
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         if (provider.cargaDatos)
-                          Column(children: [
-                            Text("Cargando datos"),
-                            LinearProgressIndicator(
-                                minHeight: 1.h,
-                                value: (provider.cargaProgress == 0)
-                                    ? null
-                                    : (provider.cargaProgress /
-                                        provider.cargaLenght),
-                                borderRadius:
-                                    BorderRadius.circular(borderRadius),
-                                backgroundColor: ThemaMain.dialogbackground,
-                                color: ThemaMain.primary)
-                          ]),
+                        Column(children: [
+                          Text("Cargando datos",
+                              style: TextStyle(
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.bold)),
+                          LinearProgressIndicator(
+                              minHeight: .75.h,
+                              value: (provider.cargaProgress == 0)
+                                  ? null
+                                  : (provider.cargaProgress /
+                                      provider.cargaLenght),
+                              borderRadius: BorderRadius.circular(borderRadius),
+                              backgroundColor: ThemaMain.dialogbackground,
+                              color: ThemaMain.primary)
+                        ]),
                         if (provider.selectRefencia != null) TarjetaSeleccion(),
                         TarjetaContacto()
                       ])),

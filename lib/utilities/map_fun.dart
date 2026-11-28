@@ -40,6 +40,46 @@ class MapFun {
     }
   }
 
+  /// Genera un enlace universal de Google Maps a partir de un Plus Code.
+/// 
+/// [plusCode] es obligatorio (ej. '2CF8+9V' o '76GJ2CF8+9V').
+/// [localidad] es opcional, pero necesario si el Plus Code es corto.
+Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
+  final codigoLimpio = plusCode.trim();
+  
+  if (codigoLimpio.isEmpty) {
+    throw ArgumentError('El Plus Code no puede estar vacío.');
+  }
+
+  // Combina el código con la localidad si se proporciona
+  final ubicacionCompleta = (localidad != null && localidad.trim().isNotEmpty)
+      ? '$codigoLimpio ${localidad.trim()}'
+      : codigoLimpio;
+
+  // Uri.https codifica automáticamente todos los parámetros de consulta
+  return Uri.https(
+    '://google.com',
+    '/maps/search/',
+    {
+      'api': '1',
+      'query': ubicacionCompleta,
+    },
+  );
+}
+
+/* void main() {
+  // 1. Ejemplo con Plus Code corto + localidad
+  final urlCorta = generarLinkPlusCode('2CF8+9V', localidad: 'Mérida, Yucatán');
+  print(urlCorta.toString());
+  // Salida: https://://google.com/maps/search/?api=1&query=2CF8%2B9V+M%C3%A9rida%2C+Yucat%C3%A1n
+
+  // 2. Ejemplo con Plus Code global (sin localidad)
+  final urlGlobal = generarLinkPlusCode('76GJ2CF8+9V');
+  print(urlGlobal.toString());
+  // Salida: https://://google.com/maps/search/?api=1&query=76GJ2CF8%2B9V
+} */
+
+
   // Versión optimizada que devuelve solo el índice del punto más cercano
   static ContactoModelo? puntoMasCercano(
       double originLat, double originLon, List<ContactoModelo> points) {

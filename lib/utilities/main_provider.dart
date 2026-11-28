@@ -121,6 +121,14 @@ class MainProvider with ChangeNotifier implements TickerProvider {
     notifyListeners();
   }
 
+  bool _cargaTotalFirstLog = false;
+  bool get cargaTotalFirstLog => _cargaTotalFirstLog;
+  set cargaTotalFirstLog(bool valor) {
+    _cargaTotalFirstLog = valor;
+    notifyListeners();
+  }
+
+
   bool _cargaDatos = false;
   bool get cargaDatos => _cargaDatos;
   set cargaDatos(bool valor) {
@@ -177,11 +185,10 @@ class MainProvider with ChangeNotifier implements TickerProvider {
     notifyListeners();
   }
 
-  
-
   //?Funciones
 
   Future<void> logeo() async {
+    
     tipos = await TipoController.getItems();
     estados = await EstadoController.getItems();
     roles = await RolesController.getAll();
