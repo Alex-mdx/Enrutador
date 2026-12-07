@@ -46,7 +46,9 @@ class _DialogComparativaState extends State<DialogComparativa> {
       List<Filter> filtros = [];
       filtros.add(Filter.and(Filter("id", isEqualTo: salida!.id),
           Filter("empleado_id", isEqualTo: salida!.empleadoId)));
-      salida = (await ContactoFire.getItemPersonalizado(filters: filtros, max: 1)).firstOrNull;
+      salida =
+          (await ContactoFire.getItemPersonalizado(filters: filtros, max: 1))
+              .firstOrNull;
       setState(() {
         cargando = false;
       });

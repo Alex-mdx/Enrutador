@@ -36,8 +36,7 @@ class _DialogSettingState extends State<DialogSetting> {
         foto: '',
         fotoFecha: DateTime.now(),
         fotoReferencia: '',
-        fotoReferenciaFecha: DateTime.now(),
-        what3Words: '');
+        fotoReferenciaFecha: DateTime.now());
 
     return dummy
         .toJson()
@@ -88,6 +87,25 @@ class _DialogSettingState extends State<DialogSetting> {
                 value: Preferences.removeVacios,
                 onChanged: (value) => setState(() {
                       Preferences.removeVacios = value!;
+                    }))),
+        Padding(
+            padding: EdgeInsets.all(10.sp),
+            child: CheckboxListTile(
+                dense: true,
+                contentPadding:
+                    EdgeInsets.symmetric(horizontal: 2.w, vertical: .5.h),
+                minVerticalPadding: 0,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(borderRadius)),
+                tileColor: ThemaMain.second,
+                title: Text("Generar Url", style: TextStyle(fontSize: 14.sp)),
+                subtitle: Text(
+                    "Al activar esta opcion, generas un url para compartir la ubicacion del punteo",
+                    style: TextStyle(
+                        fontSize: 12.sp, fontWeight: FontWeight.bold)),
+                value: Preferences.genUrl,
+                onChanged: (value) => setState(() {
+                      Preferences.genUrl = value!;
                     }))),
         const Divider(),
         Text("Zoom", style: TextStyle(fontSize: 16.sp)),
@@ -166,7 +184,21 @@ class _DialogSettingState extends State<DialogSetting> {
                       onSelected: (bool selected) => setState(() {
                             Preferences.redWifi = selected;
                           }))
-                ]))
+                ])),
+        const Divider(),
+        Text("Preferencias con DENUE", style: TextStyle(fontSize: 16.sp)),
+        Text("Modificacion de parametros para ala plataforma de DENUE",
+            textAlign: TextAlign.center, style: TextStyle(fontSize: 14.sp)),
+        Slider(
+            value: Preferences.denueMax.toDouble(),
+            showValueIndicator: ShowValueIndicator.onDrag,
+            divisions: 8,
+            label: "Radio ${(Preferences.denueMax / 1000).toString()}KM",
+            min: 1000,
+            max: 5000,
+            onChanged: (value) => setState(() {
+                  Preferences.denueMax = value;
+                }))
       ])))
     ]));
   }

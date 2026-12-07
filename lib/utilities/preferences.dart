@@ -52,8 +52,10 @@ class Preferences {
   static int get tipVis => _preferences?.getInt('tipVis') ?? 0;
   static set tipVis(int value) => _preferences?.setInt('tipVis', value);
 
-  static String get empleadoIdVis => _preferences?.getString('empleadoIdVis') ?? "";
-  static set empleadoIdVis(String value) => _preferences?.setString('empleadoIdVis', value);
+  static String get empleadoIdVis =>
+      _preferences?.getString('empleadoIdVis') ?? "";
+  static set empleadoIdVis(String value) =>
+      _preferences?.setString('empleadoIdVis', value);
 
   static bool get enviarDirectoNotas =>
       _preferences?.getBool('enviarDirectoNotas') ?? false;
@@ -70,6 +72,9 @@ class Preferences {
   static set removeVacios(bool value) =>
       _preferences?.setBool('removeVacios', value);
 
+  static bool get genUrl => _preferences?.getBool('genUrl') ?? true;
+  static set genUrl(bool value) => _preferences?.setBool('genUrl', value);
+
   static double get zoomMark => _preferences?.getDouble('zoomMark') ?? 15;
   static set zoomMark(double value) =>
       _preferences?.setDouble('zoomMark', value);
@@ -77,6 +82,10 @@ class Preferences {
   static int get contactosMax => _preferences?.getInt('contactosMax') ?? 4;
   static set contactosMax(int value) =>
       _preferences?.setInt('contactosMax', value);
+
+  static double get denueMax => _preferences?.getDouble('denueMax') ?? 3500;
+  static set denueMax(double value) =>
+      _preferences?.setDouble('denueMax', value);
 
   static List<String> get tipsReaded =>
       _preferences?.getStringList('tipsReaded') ?? <String>[];

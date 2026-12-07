@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-
+import 'package:file_selector/file_selector.dart';
 import 'package:enrutador/utilities/textos.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:oktoast/oktoast.dart';
@@ -98,5 +98,31 @@ class ShareFun {
       debugPrint('EHHH, esta mal, porque vergas esta mal: $e');
       rethrow;
     }
+  }
+
+  static Future<File?> seleccionarKml() async {
+    try {
+      const XTypeGroup kmlTypeGroup =
+          XTypeGroup(label: 'KML', extensions: <String>[
+        'kml',
+        'xml'
+      ], mimeTypes: <String>[
+        'application/vnd.google-earth.kml+xml',
+        'application/kml',
+        'application/xml',
+        'text/xml',
+        'application/octet-stream',
+        '*/*'
+      ]);
+      final XFile? file =
+          await openFile(acceptedTypeGroups: <XTypeGroup>[kmlTypeGroup]);
+      if (file != null) {
+        return File(file.path);
+      }
+    } catch (e) {
+      log("Error al seleccionar KML: $e");
+      showToast("Error al seleccionar archivo KML");
+    }
+    return null;
   }
 }

@@ -1,12 +1,13 @@
 import 'dart:convert';
 import 'package:enrutador/models/geo_names_model.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:http/http.dart' as http;
 
-import '../models/geo_postal_model.dart';
+import '../../models/geo_postal_model.dart';
 
 class GeoFun {
-  static String username = "kmodx";
+  static String get username => dotenv.env['GEONAMES_USERNAME'] ?? '';
   static Future<List<GeoPostalModel>> searchPostalCode(
       String postalCode, int? maxRows) async {
     try {

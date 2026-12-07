@@ -4,26 +4,27 @@ import 'package:animated_hint_textfield/animated_hint_textfield.dart' as anim;
 import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/models/geo_names_model.dart';
 import 'package:enrutador/models/what_3_words_model.dart';
+import 'package:enrutador/utilities/apis/denue_api.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/map_fun.dart';
 import 'package:enrutador/utilities/pluscode_fun.dart';
 import 'package:enrutador/utilities/preferences.dart';
+import 'package:enrutador/utilities/services/dialog_services.dart';
 import 'package:enrutador/utilities/textos.dart';
 import 'package:enrutador/utilities/theme/theme_app.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
-import 'package:enrutador/utilities/w3w_fun.dart';
 import 'package:enrutador/views/widgets/card_contacto_widget.dart';
 import 'package:enrutador/views/widgets/list_geo_name.dart';
-import 'package:enrutador/views/widgets/list_w3w.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:line_icons/line_icons.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:open_location_code/open_location_code.dart';
 import 'package:provider/provider.dart';
 import 'package:sizer/sizer.dart';
 
 import '../../../models/geo_postal_model.dart';
-import '../../../utilities/geo_fun.dart';
+import '../../../utilities/apis/geo_api.dart';
 import '../list_geo_postal.dart';
 import 'row_filtro.dart';
 
@@ -90,13 +91,7 @@ class _SearchWidgetState extends State<SearchWidget> {
     } catch (e) {
       debugPrint("error: $e");
     }
-    if (buscarController.text.split(".").length == 3) {
-      var w3w = await W3wFun.suggets(buscarController.text)
-          .timeout(Duration(seconds: 3));
-      setState(() {
-        w3wSuggest = w3w;
-      });
-    } else if (buscarController.text.isNumericOnly) {
+    if (buscarController.text.isNumericOnly) {
       debugPrint("postal");
       var geoPostal = await GeoFun.searchPostalCode(buscarController.text, null)
           .timeout(Duration(seconds: 3))
@@ -209,23 +204,46 @@ class _SearchWidgetState extends State<SearchWidget> {
                       'Telefono ej: 99X XXX XXXX',
                       'PlusCode ej: Codigo+Codigo',
                       'PlusCode Simple ej: Codigo, Ciudad, Estado, Pais',
-                      'What3Words ej: Palabra.Palabra.Palabra',
                       'Coordenadas ej: 21.377300, -90.059438',
                       'Coordenadas Exa. ej: 21° 22\' 38.28", 90° 3\' 33.98"',
                       'Codigo Postal ej: 12345',
                       'Ciudad ej: Ciudad, Estado, Pais'
                     ]),
-                RowFiltro(
-                    tipos: Preferences.tipos,
-                    estados: Preferences.status,
-                    zonas: Preferences.zonas,
-                    updateData: (tipo, estado, zona) {
-                      setState(() {
-                        Preferences.tipos = tipo;
-                        Preferences.status = estado;
-                        Preferences.zonas = zona;
-                      });
-                    }),
+                SizedBox(
+                    width: double.infinity,
+                    child: Stack(alignment: Alignment.bottomLeft, children: [
+                      Center(
+                          child: RowFiltro(
+                              tipos: Preferences.tipos,
+                              estados: Preferences.status,
+                              zonas: Preferences.zonas,
+                              updateData: (tipo, estado, zona) {
+                                setState(() {
+                                  Preferences.tipos = tipo;
+                                  Preferences.status = estado;
+                                  Preferences.zonas = zona;
+                                });
+                              })),
+                      if (buscarController.text != "")
+                        IconButton.filledTonal(onLongPress: () => setState(() {
+                          provider.markDenue = [];
+                        }),
+                            iconSize: 18.sp,
+                            onPressed: () => Dialogs.showMorph(
+                                title: "Consultar en DENUE",
+                                description:
+                                    "¿Desea encontrar establecimientos en tu zona?\nhaz configurado un radio de ${Preferences.denueMax / 1000}Km en radio",
+                                loadingTitle: "Buscando...",
+                                onAcceptPressed: (context) async {
+                                  var tipo = await DenueApi.buscar(
+                                      condicion: buscarController.text,
+                                      latitud: provider.local?.latitude ?? 0,
+                                      longitud: provider.local?.longitude ?? 0);
+                                  provider.markDenue = tipo;
+                                }),
+                            icon: Icon(LineIcons.searchLocation,
+                                color: ThemaMain.green))
+                    ])),
                 if (buscarController.text != "") w3wBuilder(provider)
               ]))
         ]));
@@ -245,10 +263,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                   shrinkWrap: true,
                   padding: EdgeInsets.all(0),
                   itemBuilder: (context, index) {
-                    if (w3wSuggest.isNotEmpty) {
-                      final w3w = w3wSuggest[index];
-                      return ListW3w(w3w: w3w);
-                    } else if (geoPostalSuggest.isNotEmpty) {
+                    if (geoPostalSuggest.isNotEmpty) {
                       final geoPostal = geoPostalSuggest[index];
                       return ListGeoPostal(model: geoPostal);
                     } else {

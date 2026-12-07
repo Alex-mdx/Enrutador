@@ -7,6 +7,7 @@ import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/pluscode_fun.dart';
 import 'package:enrutador/utilities/preferences.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
+import 'package:enrutador/views/widgets/card_denue_widget.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
@@ -216,7 +217,11 @@ class _TarjetaContactoState extends State<TarjetaContacto> {
                     scrollDirection: Axis.horizontal,
                     child: TarjetaRsideWidget()))
           ]),
-          TarjetaContactoDetalle(contacto: provider.contacto, compartir: false)
+          if (provider.DeSelect == null)
+            TarjetaContactoDetalle(
+                contacto: provider.contacto, compartir: false)
+          else
+            CardDenueWidget(denue: provider.DeSelect!, onTap: (p0) {})
         ]));
   }
 }

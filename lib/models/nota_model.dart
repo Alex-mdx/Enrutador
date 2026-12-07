@@ -8,6 +8,7 @@ class NotaModel {
   String empleadoId;
   int pendiente;
   int fijado;
+  
   DateTime creado;
 
   NotaModel(

@@ -8,6 +8,7 @@ import 'package:enrutador/controllers/usuario_controller.dart';
 import 'package:enrutador/controllers/fireController/usuario_fire.dart';
 import 'package:enrutador/controllers/zonas_controller.dart';
 import 'package:enrutador/models/contacto_model.dart';
+import 'package:enrutador/models/denue_model.dart';
 import 'package:enrutador/models/estado_model.dart';
 import 'package:enrutador/models/roles_model.dart';
 import 'package:enrutador/models/tipos_model.dart';
@@ -40,6 +41,20 @@ class MainProvider with ChangeNotifier implements TickerProvider {
       _internet = valor;
       notifyListeners();
     }
+  }
+
+  List<DenueModel> _markDenue = [];
+  List<DenueModel> get markDenue => _markDenue;
+  set markDenue(List<DenueModel> valor) {
+    _markDenue = valor;
+    notifyListeners();
+  }
+
+  DenueModel? _deSelect;
+  DenueModel? get DeSelect => _deSelect;
+  set DeSelect(DenueModel? valor) {
+    _deSelect = valor;
+    notifyListeners();
   }
 
   List<RolesModel> _roles = [];

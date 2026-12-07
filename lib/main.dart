@@ -6,6 +6,7 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:material_ui/material_ui.dart' hide InputDecoration;
 import 'dart:io';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_map_tile_caching/flutter_map_tile_caching.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -23,6 +24,7 @@ import 'package:path_provider/path_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: ".env");
 
   String? errorMessage;
 
@@ -136,9 +138,7 @@ class Main extends StatelessWidget {
               color: Preferences.thema ? Colors.white : Colors.black),
           child: MaterialApp(
               localizationsDelegates: GlobalMaterialLocalizations.delegates,
-              supportedLocales: const [
-                Locale('es')
-              ],
+              supportedLocales: const [Locale('es')],
               builder: (context, child) =>
                   MaterialUiCompatibilityBridge(child: child!),
               debugShowCheckedModeBanner: false,

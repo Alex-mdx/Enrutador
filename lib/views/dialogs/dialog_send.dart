@@ -14,13 +14,16 @@ import 'dialog_lada.dart';
 
 class DialogSend extends StatefulWidget {
   final String cabeza;
-  final Function(String?) fun;
+  final Function(String?, String?) fun;
   final TextInputType tipoTeclado;
   final String? entradaTexto;
   final DateTime? fecha;
   final int? lenght;
   final String? lada;
   final TextInputAction? input;
+  final TextInputType sectipoTeclado;
+  final bool sec;
+  final String? secEntrada;
   const DialogSend(
       {super.key,
       required this.cabeza,
@@ -28,6 +31,9 @@ class DialogSend extends StatefulWidget {
       required this.tipoTeclado,
       required this.fecha,
       required this.entradaTexto,
+      this.secEntrada,
+      this.sectipoTeclado = TextInputType.text,
+      this.sec = false,
       this.lenght,
       this.lada,
       this.input});
@@ -40,10 +46,12 @@ class _DialogSendState extends State<DialogSend> {
   String? ladaFinal;
   bool send = false;
   TextEditingController controller = TextEditingController();
+  TextEditingController secEntrada = TextEditingController();
   @override
   void initState() {
     ladaFinal = widget.lada;
     controller.text = widget.entradaTexto ?? "";
+    secEntrada.text = widget.secEntrada ?? "";
     super.initState();
   }
 
@@ -68,7 +76,7 @@ class _DialogSendState extends State<DialogSend> {
                       style: TextStyle(
                           fontSize: 15.sp, fontStyle: FontStyle.italic)),
                 TextField(
-                    textCapitalization: TextCapitalization.sentences,
+                    textCapitalization: TextCapitalization.words,
                     minLines: 1,
                     maxLines: 5,
                     enabled: !send,
@@ -132,6 +140,22 @@ class _DialogSendState extends State<DialogSend> {
                             : null,
                         contentPadding: EdgeInsets.symmetric(
                             horizontal: 2.w, vertical: 1.h))),
+                if (widget.sec)
+                  Padding(
+                    padding: EdgeInsets.symmetric(vertical: 1.h),
+                    child: TextField(
+                        textCapitalization: TextCapitalization.sentences,
+                        minLines: 1,
+                        maxLines: 5,
+                        enabled: !send,
+                        controller: secEntrada,
+                        textInputAction: widget.input,
+                        keyboardType: widget.sectipoTeclado,
+                        decoration: InputDecoration(
+                            labelText: "Descripcion",
+                            contentPadding: EdgeInsets.symmetric(
+                                horizontal: 2.w, vertical: 1.h))),
+                  ),
                 Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
@@ -157,7 +181,8 @@ class _DialogSendState extends State<DialogSend> {
                                       send = true;
                                     });
                                     await widget.fun(
-                                        "${widget.lenght == null ? "" : ladaFinal ?? Preferences.lada}${controller.text}");
+                                        "${widget.lenght == null ? "" : ladaFinal ?? Preferences.lada}${controller.text}",
+                                        secEntrada.text);
                                     Navigation.pop();
                                   } else {
                                     showToast(
@@ -168,7 +193,8 @@ class _DialogSendState extends State<DialogSend> {
                                     send = true;
                                   });
                                   await widget.fun(
-                                      "${widget.lenght == null ? "" : ladaFinal ?? Preferences.lada}${controller.text}");
+                                      "${widget.lenght == null ? "" : ladaFinal ?? Preferences.lada}${controller.text}",
+                                      secEntrada.text);
                                   Navigation.pop();
                                 }
                               }

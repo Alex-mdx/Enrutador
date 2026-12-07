@@ -320,7 +320,7 @@ class _CardPendientesState extends State<CardPendientes> {
                               context: context,
                               builder: (context) => DialogSend(
                                   cabeza: "Ingresar nota",
-                                  fun: (p0) async {
+                                  fun: (p0, p1) async {
                                     var newPendiente = widget.pendientes
                                         .copyWith(notasGuia: p0);
                                     await PendienteFire.sendItem(

@@ -1,11 +1,15 @@
 import 'dart:async';
+import 'dart:developer';
+import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/controllers/fireController/fire_constants.dart';
 import 'package:enrutador/controllers/fireController/tip_fire.dart';
+import 'package:enrutador/models/contacto_model.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/permisos.dart';
 import 'package:enrutador/utilities/preferences.dart';
 import 'package:enrutador/utilities/services/dialog_services.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
+import 'package:enrutador/utilities/share_fun.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
 import 'package:enrutador/views/map_main.dart';
 import 'package:enrutador/views/widgets/map_widget/map_navigation.dart';
@@ -23,6 +27,7 @@ import 'package:provider/provider.dart';
 import 'package:rive_animated_icon/rive_animated_icon.dart';
 import 'package:sizer/sizer.dart';
 import 'package:app_links/app_links.dart';
+import '../utilities/map_fun.dart';
 import '../utilities/uri_fun.dart';
 import 'dialogs/dialog_download.dart';
 import 'widgets/extras/side_buttons.dart';
@@ -62,6 +67,57 @@ class _HomeViewState extends State<HomeView> {
                         "Enrutador${kDebugMode ? provider.internet : ""}",
                         style: TextStyle(fontSize: 18.sp)),
                     actions: [
+                      IconButton.filled(
+                          iconSize: 18.sp,
+                          onPressed: () async {
+                            var result = await ShareFun.seleccionarKml();
+                            if (result != null) {
+                              final placemarks =
+                                  await MapFun.parsearKml(result);
+                              log("Placemarks encontrados: ${placemarks.length}");
+                              provider.cargaDatos = true;
+                              provider.cargaLenght = placemarks.length;
+                              for (var element in placemarks) {
+                                var cont = ContactoModelo(id: null,
+                                    nombreCompleto: null,
+                                    descripcion:
+                                        "${element["descripcion"]} - ${element["nombre"]}",
+                                    latitud: (element["coordenadas"] as LatLng)
+                                        .latitude,
+                                    longitud: (element["coordenadas"] as LatLng)
+                                        .longitude,
+                                    domicilio: null,
+                                    fechaDomicilio: null,
+                                    numero: null,
+                                    numeroFecha: null,
+                                    otroNumero: null,
+                                    otroNumeroFecha: null,
+                                    agendar: null,
+                                    zonas: [],
+                                    tipo: null,
+                                    tipoFecha: null,
+                                    estado: null,
+                                    estadoFecha: null,
+                                    foto: null,
+                                    fotoFecha: null,
+                                    fotoReferencia: null,
+                                    fotoReferenciaFecha: null);
+                                var exist = await ContactoController.getItem(
+                                    lat: cont.latitud, lng: cont.longitud);
+                                if (exist != null) {
+                                  cont.id = exist.id;
+                                  await ContactoController.update(cont);
+                                } else {
+                                  await ContactoController.insert(cont);
+                                }
+
+                                provider.cargaProgress++;
+                              }
+                              provider.cargaDatos = false;
+                            }
+                          },
+                          icon: Icon(Icons.import_export,
+                              color: ThemaMain.green)),
                       if (kDebugMode)
                         IconButton.filled(
                             iconSize: 20.sp,

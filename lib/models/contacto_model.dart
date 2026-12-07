@@ -23,7 +23,7 @@ class ContactoModelo {
   DateTime? fotoFecha;
   String? fotoReferencia;
   DateTime? fotoReferenciaFecha;
-  String? what3Words;
+  String? descripcion;
   String? empleadoId;
   String? empleadoFoto;
   String? empleadoFotoReferencia;
@@ -61,7 +61,7 @@ class ContactoModelo {
       required this.fotoFecha,
       required this.fotoReferencia,
       required this.fotoReferenciaFecha,
-      required this.what3Words,
+      this.descripcion,
       this.pendiente,
       this.aceptadoEmpleado,
       this.empleadoId,
@@ -100,6 +100,7 @@ class ContactoModelo {
           String? fotoReferencia,
           DateTime? fotoReferenciaFecha,
           String? what3Words,
+          String? descripcion,
           String? nota,
           int? pendiente,
           String? aceptadoEmpleado,
@@ -147,7 +148,7 @@ class ContactoModelo {
           tip: tip ?? this.tip,
           fotoReferencia: fotoReferencia ?? this.fotoReferencia,
           fotoReferenciaFecha: fotoReferenciaFecha ?? this.fotoReferenciaFecha,
-          what3Words: what3Words ?? this.what3Words,
+          descripcion: descripcion ?? this.descripcion,
           pendiente: pendiente ?? this.pendiente,
           aceptadoEmpleado: aceptadoEmpleado ?? this.aceptadoEmpleado,
           empleadoId: empleadoId ?? this.empleadoId,
@@ -185,7 +186,7 @@ class ContactoModelo {
       empleadoOtroNumero: json["empleado_otro_num"]?.toString(),
       empleadoTipo: json["empleado_tipo"]?.toString(),
       empleadoEstado: json["empleado_estado"]?.toString(),
-      what3Words: json["what_3_words"],
+      descripcion: json["descripcion"]?.toString(),
       pendiente: Parser.toInt(json["pendiente"]),
       tip: Parser.toInt(json["tip"]),
       empleadoTip: json["empleado_tip"]?.toString(),
@@ -230,7 +231,7 @@ class ContactoModelo {
         "empleado_otro_num": empleadoOtroNumero,
         "empleado_tipo": empleadoTipo,
         "empleado_estado": empleadoEstado,
-        "what_3_words": what3Words,
+        "descripcion": descripcion,
         "empleado_id": empleadoId,
         "status": status ?? 1,
         "tip": tip ?? 0,
@@ -282,7 +283,7 @@ class ContactoModelo {
         "empleado_otro_num": empleadoOtroNumero,
         "empleado_tipo": empleadoTipo,
         "empleado_estado": empleadoEstado,
-        "what_3_words": what3Words,
+        "descripcion": descripcion,
         "empleado_id": empleadoId,
         "empleado_tip": empleadoTip,
         "tip": tip ?? 0,

@@ -48,3 +48,6 @@ app.*.map.json
 lib/firebase_options.dart
 firebase.json
 
+# Environment variables
+.env
+

@@ -42,6 +42,7 @@ class ContactoController {
           empleado_tipo TEXT,
           empleado_estado TEXT,
           what_3_words TEXT,
+          descripcion TEXT,
           nota TEXT,
           empleado_id TEXT,
           status INTEGER,
@@ -57,9 +58,17 @@ class ContactoController {
 
   static Future<sql.Database> database() async {
     return sql.openDatabase('app_categoria.db',
-        version: 1,
+        version: 2,
         onCreate: (db, ver) => createTables(db),
-        onUpgrade: (db, oldVersion, newVersion) => createTables(db));
+        onUpgrade: (db, oldVersion, newVersion) async {
+          if (oldVersion < 2) {
+            try {
+              await db.execute("ALTER TABLE $nombreDB ADD COLUMN descripcion TEXT;");
+            } catch (e) {
+              log("Columna descripcion ya existe o error en alter: $e");
+            }
+          }
+        });
   }
 
   static Future<void> insert(ContactoModelo data) async {
@@ -89,11 +98,6 @@ class ContactoController {
         where: "(latitud = ? AND longitud = ?) OR id = ?",
         whereArgs: [data.latitud, data.longitud, data.id],
         conflictAlgorithm: sql.ConflictAlgorithm.replace);
-  }
-
-  static Future<void> updateAllStatusToZero() async {
-    final db = await database();
-    await db.update(nombreDB, {'pendiente': 1});
   }
 
   static Future<ContactoModelo?> getItem(

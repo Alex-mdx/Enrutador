@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:enrutador/models/contacto_model.dart';
 import 'package:enrutador/utilities/camara_fun.dart';
+import 'package:enrutador/utilities/map_fun.dart';
+import 'package:enrutador/utilities/pluscode_fun.dart';
 import 'package:enrutador/utilities/preferences.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
 import 'package:enrutador/utilities/share_fun.dart';
@@ -31,6 +33,7 @@ class DialogCompartir extends StatelessWidget {
                 child: Column(children: [
               IconButton(
                   onPressed: () async {
+                    String text = "";
                     List<XFile>? files;
                     if (Preferences.shareText.contains("foto") &&
                         (contacto.foto != null || contacto.foto != "")) {
@@ -51,10 +54,9 @@ class DialogCompartir extends StatelessWidget {
                             mimeType: "image/png")
                       ];
                     }
-                    debugPrint("files: ${files?.length ?? "No tiene nada"}");
-                    await ShareFun.share(
-                        titulo: "Comparte este contacto",
-                        mensaje: contacto
+
+                    text = Preferences.genUrl ? MapFun.generarLinkPlusCode(PlusCodeFun.psCODE(contacto.latitud, contacto.longitud)).toString() :"";
+                   text +=  contacto
                             .toJson()
                             .entries
                             .where((element) =>
@@ -76,7 +78,11 @@ class DialogCompartir extends StatelessWidget {
                               return "*${e.key.replaceAll("_", " ")}*: ${e.value}";
                             })
                             .toList()
-                            .join("\n"),
+                            .join("\n");
+                    debugPrint("files: ${files?.length ?? "No tiene nada"}");
+                    await ShareFun.share(
+                        titulo: "Comparte este contacto",
+                        mensaje: text,
                         files: files);
                   },
                   icon: Icon(Icons.text_snippet,

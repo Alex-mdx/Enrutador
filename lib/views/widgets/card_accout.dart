@@ -62,7 +62,7 @@ class _CardAccoutState extends State<CardAccout> {
                                 context: context,
                                 builder: (context) => DialogSend(
                                     cabeza: "Ingresar nombre de cuenta",
-                                    fun: (value) async {
+                                    fun: (value,p1) async {
                                       await name(value ?? "");
                                       setState(() {
                                         showToast(
@@ -179,7 +179,7 @@ class _CardAccoutState extends State<CardAccout> {
                                         builder: (context) => DialogSend(
                                             cabeza:
                                                 "Vincular con numero de empleado",
-                                            fun: (valor) async {
+                                            fun: (valor,p1) async {
                                               showToast("Buscando..");
                                               user = await UsuarioFire.getItem(
                                                   table: "empleado_id",
@@ -320,7 +320,7 @@ class _CardAccoutState extends State<CardAccout> {
                                       builder: (context) => DialogSend(
                                           cabeza:
                                               "Eliminar Cuenta\nEsta accion es irreversible. Ingresa tu contrasena para confirmar.",
-                                          fun: (p0) async {
+                                          fun: (p0,p1) async {
                                             // Re-autenticar antes de eliminar
                                             final credential =
                                                 EmailAuthProvider.credential(

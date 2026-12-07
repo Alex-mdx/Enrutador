@@ -148,7 +148,8 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                               builder: (context) => DialogSend(
                                                   entradaTexto: widget
                                                       .contacto?.nombreCompleto,
-                                                  fun: (p0) async {
+                                                  sec: true,
+                                                  fun: (p0, p1) async {
                                                     var newModel = widget
                                                         .contacto
                                                         ?.copyWith(
@@ -172,18 +173,47 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                                   fecha: null,
                                                   cabeza:
                                                       "Ingresar nombre del contacto")),
-                                          label: Text(
-                                              widget.contacto?.nombreCompleto ??
+                                          label: Text.rich(TextSpan(
+                                              text: widget.contacto
+                                                      ?.nombreCompleto ??
                                                   "Nombre: Sin nombre",
                                               style: TextStyle(
                                                   fontSize: 16.sp,
-                                                  fontWeight: FontWeight.bold)))
+                                                  fontWeight: FontWeight.bold),
+                                              children: [
+                                                if (widget.contacto
+                                                        ?.descripcion !=
+                                                    null)
+                                                  TextSpan(
+                                                      text:
+                                                          "\n${widget.contacto!.descripcion}",
+                                                      style: TextStyle(
+                                                          fontSize: 15.sp,
+                                                          fontStyle:
+                                                              FontStyle.italic,
+                                                          fontWeight:
+                                                              FontWeight.bold))
+                                              ])))
                                     else
-                                      Text(
-                                          "${widget.contacto?.id}.- ${widget.contacto?.nombreCompleto ?? "Nombre: Sin nombre"}",
+                                      Text.rich(TextSpan(
+                                          text:
+                                              "${widget.contacto?.id}.- ${widget.contacto?.nombreCompleto ?? "Nombre: Sin nombre"}",
                                           style: TextStyle(
                                               fontSize: 16.sp,
-                                              fontWeight: FontWeight.bold)),
+                                              fontWeight: FontWeight.bold),
+                                          children: [
+                                            if (widget.contacto?.descripcion !=
+                                                null)
+                                              TextSpan(
+                                                  text:
+                                                      "\n${widget.contacto!.descripcion}",
+                                                  style: TextStyle(
+                                                      fontSize: 15.sp,
+                                                      fontStyle:
+                                                          FontStyle.italic,
+                                                      fontWeight:
+                                                          FontWeight.bold))
+                                          ])),
                                     if (!widget.compartir)
                                       TextButton.icon(
                                           onLongPress: () async {
@@ -255,12 +285,6 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                     "PlusCode: ${PlusCodeFun.psCODE(widget.contacto?.latitud ?? 0, widget.contacto?.longitud ?? 0)}",
                                     style: TextStyle(
                                         fontSize: 15.sp,
-                                        fontWeight: FontWeight.bold)),
-                              if (widget.compartir)
-                                Text(
-                                    "W3W: ${widget.contacto?.what3Words ?? "[No Encontrado]"} ",
-                                    style: TextStyle(
-                                        fontSize: 14.5.sp,
                                         fontWeight: FontWeight.bold)),
                               phone(provider),
                               if (!widget.compartir)

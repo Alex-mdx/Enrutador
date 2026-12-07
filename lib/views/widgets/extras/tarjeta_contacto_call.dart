@@ -52,7 +52,7 @@ class TarjetaContactoCall extends StatelessWidget {
                     entradaTexto: number == null
                         ? null
                         : NumberFun.formatNumber(number!).removeAllWhitespace,
-                    fun: (p0) async {
+                    fun: (p0,p1) async {
                       if (fun != null) {
                         fun!(p0!);
                       }

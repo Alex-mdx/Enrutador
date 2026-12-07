@@ -151,7 +151,7 @@ class _CardAccountLiteState extends State<CardAccountLite> {
                                       context: context,
                                       builder: (context) => DialogSend(
                                           cabeza: "Modificar nombre",
-                                          fun: (p0) async {
+                                          fun: (p0,p1) async {
                                             var temp = user.copyWith(
                                                 nombre: p0,
                                                 actualizacion: DateTime.now());
@@ -297,7 +297,7 @@ class _CardAccountLiteState extends State<CardAccountLite> {
                                   context: context,
                                   builder: (context) => DialogSend(
                                       cabeza: "Vincular con numero de empleado",
-                                      fun: (p0) async {
+                                      fun: (p0,p1) async {
                                         var temp = user.copyWith(
                                             empleadoId: p0,
                                             actualizacion: DateTime.now());

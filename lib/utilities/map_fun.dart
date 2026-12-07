@@ -1,9 +1,11 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/controllers/enrutar_controller.dart';
 import 'package:enrutador/controllers/zonas_controller.dart';
 import 'package:enrutador/models/contacto_model.dart';
+import 'package:enrutador/models/denue_model.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/services/dialog_services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +24,7 @@ import 'pluscode_fun.dart';
 import 'preferences.dart';
 import 'theme/theme_color.dart';
 import 'package:maps_toolkit/maps_toolkit.dart' as toolkit;
+import 'package:xml/xml.dart';
 
 class MapFun {
   static Future<void> sendInitUri(
@@ -41,31 +44,25 @@ class MapFun {
   }
 
   /// Genera un enlace universal de Google Maps a partir de un Plus Code.
-/// 
-/// [plusCode] es obligatorio (ej. '2CF8+9V' o '76GJ2CF8+9V').
-/// [localidad] es opcional, pero necesario si el Plus Code es corto.
-Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
-  final codigoLimpio = plusCode.trim();
-  
-  if (codigoLimpio.isEmpty) {
-    throw ArgumentError('El Plus Code no puede estar vacío.');
+  ///
+  /// [plusCode] es obligatorio (ej. '2CF8+9V' o '76GJ2CF8+9V').
+  /// [localidad] es opcional, pero necesario si el Plus Code es corto.
+  static Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
+    final codigoLimpio = plusCode.trim();
+
+    if (codigoLimpio.isEmpty) {
+      throw ArgumentError('El Plus Code no puede estar vacío.');
+    }
+
+    // Combina el código con la localidad si se proporciona
+    final ubicacionCompleta = (localidad != null && localidad.trim().isNotEmpty)
+        ? '$codigoLimpio ${localidad.trim()}'
+        : codigoLimpio;
+
+    // Uri.https codifica automáticamente todos los parámetros de consulta
+    return Uri.https('://google.com', '/maps/search/',
+        {'api': '1', 'query': ubicacionCompleta});
   }
-
-  // Combina el código con la localidad si se proporciona
-  final ubicacionCompleta = (localidad != null && localidad.trim().isNotEmpty)
-      ? '$codigoLimpio ${localidad.trim()}'
-      : codigoLimpio;
-
-  // Uri.https codifica automáticamente todos los parámetros de consulta
-  return Uri.https(
-    '://google.com',
-    '/maps/search/',
-    {
-      'api': '1',
-      'query': ubicacionCompleta,
-    },
-  );
-}
 
 /* void main() {
   // 1. Ejemplo con Plus Code corto + localidad
@@ -78,7 +75,6 @@ Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
   print(urlGlobal.toString());
   // Salida: https://://google.com/maps/search/?api=1&query=76GJ2CF8%2B9V
 } */
-
 
   // Versión optimizada que devuelve solo el índice del punto más cercano
   static ContactoModelo? puntoMasCercano(
@@ -208,8 +204,7 @@ Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
         foto: null,
         fotoFecha: null,
         fotoReferencia: null,
-        fotoReferenciaFecha: null,
-        what3Words: null);
+        fotoReferenciaFecha: null);
     provider.marker = AnimatedMarker(
         width: 21.sp,
         height: 21.sp,
@@ -252,8 +247,7 @@ Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
                     foto: null,
                     fotoFecha: null,
                     fotoReferencia: null,
-                    fotoReferenciaFecha: null,
-                    what3Words: null);
+                    fotoReferenciaFecha: null);
                 await provider.slide.open();
               }
             },
@@ -267,6 +261,60 @@ Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
                       color: provider.descargarZona
                           ? ThemaMain.green
                           : ThemaMain.red))
+            ])));
+  }
+
+  static Marker touchDenue(
+      {required MainProvider provider, required DenueModel denue}) {
+    final newlocation = LatLng(denue.latitud, denue.longitud);
+
+    return Marker(
+        width: 21.sp,
+        height: 21.sp,
+        alignment: Alignment.topCenter,
+        point: newlocation,
+        child: GestureDetector(
+            onLongPress: () {
+              Clipboard.setData(ClipboardData(
+                  text: "${newlocation.latitude},${newlocation.longitude}"));
+              showToast("Se han copiado las coordenadas del marcador");
+            },
+            onTap: () {
+              provider.contacto = ContactoModelo(
+                  id: null,
+                  nombreCompleto: null,
+                  latitud:
+                      double.parse(newlocation.latitude.toStringAsFixed(7)),
+                  longitud:
+                      double.parse(newlocation.longitude.toStringAsFixed(7)),
+                  domicilio: null,
+                  fechaDomicilio: null,
+                  numero: null,
+                  numeroFecha: null,
+                  otroNumero: null,
+                  otroNumeroFecha: null,
+                  agendar: null,
+                  tipo: null,
+                  tipoFecha: null,
+                  estado: null,
+                  zonas: [],
+                  estadoFecha: null,
+                  foto: null,
+                  fotoFecha: null,
+                  fotoReferencia: null,
+                  fotoReferenciaFecha: null);
+              provider.animaMap.centerOnPoint(newlocation, zoom: 18);
+              if (!provider.descargarZona) {
+                provider.DeSelect = denue;
+                provider.slide.open();
+              }
+            },
+            child: Stack(alignment: Alignment.center, children: [
+              Image.asset("assets/mark_point2.png"),
+              Padding(
+                  padding: EdgeInsets.only(bottom: 7.sp),
+                  child: Icon(Icons.adjust_outlined,
+                      size: 19.sp, color: ThemaMain.green))
             ])));
   }
 
@@ -393,5 +441,70 @@ Uri generarLinkPlusCode(String plusCode, {String? localidad}) {
     }
 
     return zonas;
+  }
+
+  /// Parsea un archivo KML (.kml) desde su ruta en el dispositivo.
+  static Future<List<Map<String, dynamic>>> parsearKml(File file) async {
+    try {
+      final kmlContent = await file.readAsString();
+      return parsearKmlContenido(kmlContent);
+    } catch (e) {
+      log("Error al leer el archivo KML: $e");
+      return [];
+    }
+  }
+
+  /// Parsea el contenido en texto del KML usando el parser XML oficial y extrae nombre, descripción y coordenadas únicamente de los Placemark.
+  static List<Map<String, dynamic>> parsearKmlContenido(String kmlContent) {
+    final List<Map<String, dynamic>> resultados = [];
+
+    try {
+      final document = XmlDocument.parse(kmlContent);
+      // Obtiene únicamente las etiquetas <Placemark>
+      final placemarks = document.findAllElements('Placemark');
+
+      for (final placemark in placemarks) {
+        // Busca exclusivamente dentro de este Placemark
+        final nombre =
+            placemark.findElements('name').firstOrNull?.innerText.trim() ?? '';
+        final descripcion = placemark
+                .findElements('description')
+                .firstOrNull
+                ?.innerText
+                .trim() ??
+            '';
+
+        // Coordenadas directamente dentro del Point de este Placemark
+        final coordsRaw = placemark
+                .findAllElements('coordinates')
+                .firstOrNull
+                ?.innerText
+                .trim() ??
+            '';
+
+        LatLng? coordenada;
+        if (coordsRaw.isNotEmpty) {
+          final partes = coordsRaw.split(',');
+          if (partes.length >= 2) {
+            // En KML el orden es longitud, latitud, altitud
+            final lng = double.tryParse(partes[0].trim());
+            final lat = double.tryParse(partes[1].trim());
+            if (lat != null && lng != null) {
+              coordenada = LatLng(lat, lng);
+            }
+          }
+        }
+
+        resultados.add({
+          'nombre': nombre,
+          'descripcion': descripcion,
+          'coordenadas': coordenada
+        });
+      }
+    } catch (e) {
+      log("Error al parsear KML: $e");
+    }
+
+    return resultados;
   }
 }

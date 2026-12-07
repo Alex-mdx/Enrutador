@@ -24,7 +24,7 @@ subprojects {
 
     project.afterEvaluate {
         val androidExt = project.extensions.findByName("android") as? com.android.build.gradle.BaseExtension
-        androidExt?.compileSdkVersion(36)
+        androidExt?.compileSdkVersion(37)
     }
 
     project.configurations.all {

@@ -257,6 +257,10 @@ class _ViajeMapPageState extends State<MapMain>
                         strokeWidth: 1.w,
                         pattern: StrokePattern.dotted(spacingFactor: 6.sp))
                   ]),
+                for (var denue in provider.markDenue)
+                  MarkerLayer(markers: [
+                    MapFun.touchDenue(provider: provider, denue: denue)
+                  ]),
                 MapCompass.cupertino(
                     padding: EdgeInsets.only(top: 12.h, right: 4.w),
                     hideIfRotatedNorth: false)

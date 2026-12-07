@@ -55,30 +55,31 @@ class _MapSlidingState extends State<MapSliding> {
                       width: 100.w,
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         if (provider.cargaDatos)
-                        Column(children: [
-                          Text("Cargando datos",
-                              style: TextStyle(
-                                  fontSize: 14.sp,
-                                  fontWeight: FontWeight.bold)),
-                          LinearProgressIndicator(
-                              minHeight: .75.h,
-                              value: (provider.cargaProgress == 0)
-                                  ? null
-                                  : (provider.cargaProgress /
-                                      provider.cargaLenght),
-                              borderRadius: BorderRadius.circular(borderRadius),
-                              backgroundColor: ThemaMain.dialogbackground,
-                              color: ThemaMain.primary)
-                        ]),
+                          Column(children: [
+                            Text("Cargando datos",
+                                style: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.bold)),
+                            LinearProgressIndicator(
+                                minHeight: .75.h,
+                                value: (provider.cargaProgress == 0)
+                                    ? null
+                                    : (provider.cargaProgress /
+                                        provider.cargaLenght),
+                                borderRadius:
+                                    BorderRadius.circular(borderRadius),
+                                backgroundColor: ThemaMain.dialogbackground,
+                                color: ThemaMain.primary)
+                          ]),
                         if (provider.selectRefencia != null) TarjetaSeleccion(),
                         TarjetaContacto()
                       ])),
                   if (!provider.cargaDatos)
                     Align(
-                        child: Icon(Icons.drag_handle_rounded,
+                        child: Icon(Icons.linear_scale,
                             size: 20.sp, color: ThemaMain.darkBlue))
                 ])
-              ])),
+              ]))
     );
   }
 }
