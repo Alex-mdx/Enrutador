@@ -6,6 +6,7 @@ import 'package:enrutador/views/login_view.dart';
 import 'package:enrutador/views/navegar_view.dart';
 import 'package:enrutador/views/pendientes_view.dart';
 import 'package:enrutador/views/regiones_mapa.dart';
+import 'package:enrutador/views/rutas_view.dart';
 import 'package:enrutador/views/tip_home.dart';
 import 'package:enrutador/views/tipos_view.dart';
 import 'package:enrutador/views/users_view.dart';
@@ -13,7 +14,6 @@ import 'package:enrutador/views/widgets/extras/notas_builder.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../views/account_view.dart';
-import '../../views/cartera_view.dart';
 import '../../views/home_view.dart';
 import '../../views/roles_view.dart';
 import '../../views/zonas_view.dart';
@@ -42,13 +42,14 @@ class AppRoutes {
     loginState: (_) => const LoginView(),
     account: (_) => const AccountView(),
     regionesMapa: (_) => const RegionesMapa(),
+
     ///pendientes: (_) => const PendientesHome(),
     notasBuilder: (_) => const NotasBuilder(),
     pendientesView: (_) => const PendientesView(),
     users: (_) => const UsersView(),
     zonas: (_) => const ZonasView(),
     tipHome: (_) => const TipHome(),
-    cartera: (_) => const CarteraView(),
+    rutas: (_) => const RutasView()
   };
   static Map<String, Widget Function(BuildContext)> get routes => _routes;
   static String get home => 'home';
@@ -67,5 +68,5 @@ class AppRoutes {
   static String get users => 'users';
   static String get zonas => 'zonas';
   static String get tipHome => 'tipHome';
-  static String get cartera => 'carteraView';
+  static String get rutas => 'rutas';
 }

@@ -2,6 +2,7 @@ import 'package:auto_size_text/auto_size_text.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/services/navigation_services.dart';
 import 'package:enrutador/utilities/theme/theme_color.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:provider/provider.dart';
@@ -65,19 +66,19 @@ class SideButtons extends StatelessWidget {
               "Navegar",
               LineIcons.globe,
               ThemaMain.green),
+          cards(context, () async => await Navigation.pushNamed(route: "rutas"),
+              "Rutas", LineIcons.mapPin, ThemaMain.green),
           cards(context, () async => await Navigation.pushNamed(route: "roles"),
               "Roles", LineIcons.userTag, ThemaMain.darkBlue),
-          cards(context, () async => Navigation.pushNamed(
-                  route: "carteraView", arguments: provider.usuario),
-              "Carteras", LineIcons.addressBookAlt, ThemaMain.green),
           cards(context, () async => await Navigation.pushNamed(route: "lada"),
               "Lada", Icons.perm_phone_msg, ThemaMain.pink),
-          cards(
-              context,
-              () async => await Navigation.pushNamed(route: "regionesMapa"),
-              "Regionar",
-              LineIcons.layerGroup,
-              ThemaMain.primary),
+          if (kDebugMode)
+            cards(
+                context,
+                () async => await Navigation.pushNamed(route: "regionesMapa"),
+                "Regionar",
+                LineIcons.layerGroup,
+                ThemaMain.primary),
           cards(
               context,
               () async => showDialog(
@@ -86,13 +87,14 @@ class SideButtons extends StatelessWidget {
               "Perfil",
               Icons.person,
               ThemaMain.green),
-          cards(
-              context,
-              () async => Navigation.pushNamed(
-                  route: "pendientesView", arguments: provider.usuario),
-              "Pendientes",
-              Icons.youtube_searched_for,
-              ThemaMain.primary),
+          if (kDebugMode)
+            cards(
+                context,
+                () async => Navigation.pushNamed(
+                    route: "pendientesView", arguments: provider.usuario),
+                "Pendientes",
+                Icons.youtube_searched_for,
+                ThemaMain.primary),
           if ((provider.usuario?.adminTipo ?? 0) >= 4 ||
               (provider.usuario?.adminTipo ?? 0) <= -1)
             cards(context, () async => Navigation.pushNamed(route: "users"),

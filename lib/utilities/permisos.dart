@@ -1,5 +1,6 @@
 import 'package:enrutador/utilities/preferences.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:permission_handler/permission_handler.dart';
 
@@ -81,11 +82,35 @@ class Permisos {
     return locationSettings;
   }
 
+  static Future<bool> notificacion() async {
+    final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+        FlutterLocalNotificationsPlugin();
+    final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
+        flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+    var result =
+        (await androidImplementation?.requestNotificationsPermission()) ??
+            false;
+    return result;
+  }
+
+  static Future<bool> checkNotificacion() async {
+    final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+        FlutterLocalNotificationsPlugin();
+    final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
+        flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+    var result =
+        (await androidImplementation?.areNotificationsEnabled()) ?? false;
+    return result;
+  }
+
   static Future<void> permisosPoliticas() async {
     Preferences.contactos = await Permission.phone.isGranted;
     Preferences.camara = await Permission.camera.isGranted;
     var permission = await geolocation();
     Preferences.ubicacion = permission == LocationPermission.always ||
         permission == LocationPermission.whileInUse;
+    Preferences.notificaciones = await checkNotificacion();
   }
 }

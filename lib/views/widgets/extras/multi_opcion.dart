@@ -18,8 +18,6 @@ import '../../../utilities/services/dialog_services.dart';
 import '../../../utilities/theme/theme_color.dart';
 import 'package:badges/badges.dart' as bd;
 
-import '../../dialogs/dialog_cartera_crear.dart';
-
 class MultiOpcion extends StatefulWidget {
   final List<String> selects;
   final Future<void> Function() send;
@@ -346,33 +344,6 @@ class _MultiOpcionState extends State<MultiOpcion> {
                                                 fontSize: 14.sp,
                                                 fontWeight: FontWeight.bold))
                                       ]))),
-                              InkWell(
-                                  onTap: () async {
-                                    showDialog(
-                                        context: context,
-                                        builder: (context) =>
-                                            DialogCarteraCrear(
-                                                addContactos: widget.selects));
-                                  },
-                                  child: Card(
-                                      child: Padding(
-                                          padding: EdgeInsets.all(6.sp),
-                                          child: Column(children: [
-                                            RiveAnimatedIcon(
-                                                enableAbsorbPointer: true,
-                                                riveIcon: RiveIcon.bin,
-                                                color: ThemaMain.green,
-                                                height: 32.sp,
-                                                width: 32.sp,
-                                                strokeWidth: 10.sp),
-                                            Text(
-                                                "Cartera\n${widget.selects.length}/90",
-                                                textAlign: TextAlign.center,
-                                                style: TextStyle(
-                                                    fontSize: 14.sp,
-                                                    fontWeight:
-                                                        FontWeight.bold))
-                                          ]))))
                             ])
                       ])));
             },

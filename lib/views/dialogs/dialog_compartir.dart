@@ -36,49 +36,55 @@ class DialogCompartir extends StatelessWidget {
                     String text = "";
                     List<XFile>? files;
                     if (Preferences.shareText.contains("foto") &&
-                        (contacto.foto != null || contacto.foto != "")) {
-                      files = [
-                        ...files ?? [],
-                        XFile.fromData(base64Decode(contacto.foto!),
-                            name: "${contacto.nombreCompleto}_foto.png",
-                            mimeType: "image/png")
-                      ];
+                        contacto.foto != null &&
+                        contacto.foto!.trim().isNotEmpty) {
+                      try {
+                        final bytes = base64Decode(contacto.foto!);
+                        files = [
+                          ...files ?? [],
+                          XFile.fromData(bytes,
+                              name: "${contacto.nombreCompleto}_foto.png",
+                              mimeType: "image/png")
+                        ];
+                      } catch (_) {}
                     }
                     if (Preferences.shareText.contains("foto_referencia") &&
-                        (contacto.fotoReferencia != null ||
-                            contacto.fotoReferencia != "")) {
-                      files = [
-                        ...files ?? [],
-                        XFile.fromData(base64Decode(contacto.fotoReferencia!),
-                            name: "${contacto.nombreCompleto}_referencia.png",
-                            mimeType: "image/png")
-                      ];
+                        contacto.fotoReferencia != null &&
+                        contacto.fotoReferencia!.trim().isNotEmpty) {
+                      try {
+                        final bytes = base64Decode(contacto.fotoReferencia!);
+                        files = [
+                          ...files ?? [],
+                          XFile.fromData(bytes,
+                              name: "${contacto.nombreCompleto}_referencia.png",
+                              mimeType: "image/png")
+                        ];
+                      } catch (_) {}
                     }
 
-                    text = Preferences.genUrl ? MapFun.generarLinkPlusCode(PlusCodeFun.psCODE(contacto.latitud, contacto.longitud)).toString() :"";
-                   text +=  contacto
-                            .toJson()
-                            .entries
-                            .where((element) =>
-                                !element.key.toLowerCase().contains("fecha") &&
-                                !element.key
-                                    .toLowerCase()
-                                    .contains("empleado") &&
-                                (Preferences.shareText.contains(element.key)) &&
-                                !element.key.toLowerCase().contains("foto") &&
-                                !element.key
-                                    .toLowerCase()
-                                    .contains("foto_referencia"))
-                            .where((element) => Preferences.removeVacios
-                                ? !(element.value == null ||
-                                    element.value == "")
-                                : true)
-                            .toList()
-                            .map((e) {
-                              return "*${e.key.replaceAll("_", " ")}*: ${e.value}";
-                            })
-                            .toList()
-                            .join("\n");
+                    text = Preferences.genUrl
+                        ? "${MapFun.generarLinkPlusCode(PlusCodeFun.psCODE(contacto.latitud, contacto.longitud)).toString()}\n"
+                        : "";
+                    text += contacto
+                        .toJson()
+                        .entries
+                        .where((element) =>
+                            !element.key.toLowerCase().contains("fecha") &&
+                            !element.key.toLowerCase().contains("empleado") &&
+                            (Preferences.shareText.contains(element.key)) &&
+                            !element.key.toLowerCase().contains("foto") &&
+                            !element.key
+                                .toLowerCase()
+                                .contains("foto_referencia"))
+                        .where((element) => Preferences.removeVacios
+                            ? !(element.value == null || element.value == "")
+                            : true)
+                        .toList()
+                        .map((e) {
+                          return "*${e.key.replaceAll("_", " ")}*: ${e.value}";
+                        })
+                        .toList()
+                        .join("\n");
                     debugPrint("files: ${files?.length ?? "No tiene nada"}");
                     await ShareFun.share(
                         titulo: "Comparte este contacto",

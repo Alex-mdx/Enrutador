@@ -31,6 +31,7 @@ class TarjetaContacto extends StatefulWidget {
 
 class _TarjetaContactoState extends State<TarjetaContacto> {
   bool esperar = false;
+  bool ocultarDenue = false;
 
   Future<void> funcion({required ContactoModelo contacto}) async {
     var data =
@@ -217,11 +218,26 @@ class _TarjetaContactoState extends State<TarjetaContacto> {
                     scrollDirection: Axis.horizontal,
                     child: TarjetaRsideWidget()))
           ]),
-          if (provider.DeSelect == null)
-            TarjetaContactoDetalle(
-                contacto: provider.contacto, compartir: false)
-          else
-            CardDenueWidget(denue: provider.DeSelect!, onTap: (p0) {})
+          if (provider.DeSelect != null)
+            AnimatedCrossFade(
+                duration: Durations.medium1,
+                crossFadeState: ocultarDenue
+                    ? CrossFadeState.showSecond
+                    : CrossFadeState.showFirst,
+                firstChild: GestureDetector(
+                    onDoubleTap: () => setState(() => ocultarDenue = true),
+                    child: CardDenueWidget(
+                        denue: provider.DeSelect!,
+                        onTap: (p0) {
+                          showToast("Doble click para ocultar de la vista");
+                        })),
+                secondChild: InkWell(
+                    onTap: () => setState(() => ocultarDenue = false),
+                    child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8.sp),
+                        child:
+                            const Divider(color: Colors.blue, thickness: 4)))),
+          TarjetaContactoDetalle(contacto: provider.contacto, compartir: false)
         ]));
   }
 }

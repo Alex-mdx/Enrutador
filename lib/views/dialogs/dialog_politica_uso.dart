@@ -87,19 +87,20 @@ class _DialogPoliticaUsoState extends State<DialogPoliticaUso> {
                                         "Permisos de contactos aceptados");
                                   }
                                 }),
-                                /* _buildPermissionSection(
+                                _buildPermissionSection(
                                     "Notificaciones",
                                     "Permisos para dar avisos de actualizaciones, alertas de comunidad y extras personalizadas según el uso.",
                                     Preferences.notificaciones,
                                     Icons.notifications_active, () async {
-                                  var a = await Permisos.phone();
-                                  
-                                  if (a){
+                                  var a = await Permisos.notificacion();
+
+                                  if (a) {
                                     setState(
-                                      () => Preferences.notificaciones = a);
+                                        () => Preferences.notificaciones = a);
                                     showToast(
-                                        "Permisos de notificaciones aceptados");}
-                                }) */
+                                        "Permisos de notificaciones aceptados");
+                                  }
+                                })
                               ])))),
               const Divider(),
               Align(
@@ -116,8 +117,8 @@ class _DialogPoliticaUsoState extends State<DialogPoliticaUso> {
                             Preferences.ubicacion,
                             Preferences.camara,
                             Preferences.contactos,
-                            kDebugMode ? Preferences.notificaciones : false
-                          ].where((element) => element == true).length}/${kDebugMode ? 4 : 3}",
+                            Preferences.notificaciones
+                          ].where((element) => element == true).length}/4",
                           style: TextStyle(fontSize: 15.sp))))
             ])));
   }

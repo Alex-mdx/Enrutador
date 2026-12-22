@@ -187,14 +187,16 @@ class _DialogSettingState extends State<DialogSetting> {
                 ])),
         const Divider(),
         Text("Preferencias con DENUE", style: TextStyle(fontSize: 16.sp)),
-        Text("Modificacion de parametros para ala plataforma de DENUE",
-            textAlign: TextAlign.center, style: TextStyle(fontSize: 14.sp)),
+        Text(
+            "Modificacion de parametros para el rango de busque con la plataforma de DENUE",
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14.sp)),
         Slider(
             value: Preferences.denueMax.toDouble(),
             showValueIndicator: ShowValueIndicator.onDrag,
-            divisions: 8,
+            divisions: 9,
             label: "Radio ${(Preferences.denueMax / 1000).toString()}KM",
-            min: 1000,
+            min: 500,
             max: 5000,
             onChanged: (value) => setState(() {
                   Preferences.denueMax = value;

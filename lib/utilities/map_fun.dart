@@ -60,7 +60,7 @@ class MapFun {
         : codigoLimpio;
 
     // Uri.https codifica automáticamente todos los parámetros de consulta
-    return Uri.https('://google.com', '/maps/search/',
+    return Uri.https('www.google.com', '/maps/search/',
         {'api': '1', 'query': ubicacionCompleta});
   }
 
@@ -179,6 +179,7 @@ class MapFun {
       {required MainProvider provider,
       required double lat,
       required double lng}) async {
+    provider.DeSelect = null;
     var pc = PlusCodeFun.psCODE(double.parse(lat.toStringAsFixed(7)),
         double.parse(lng.toStringAsFixed(7)));
     log(pc);
@@ -273,6 +274,7 @@ class MapFun {
         height: 21.sp,
         alignment: Alignment.topCenter,
         point: newlocation,
+        rotate: true,
         child: GestureDetector(
             onLongPress: () {
               Clipboard.setData(ClipboardData(

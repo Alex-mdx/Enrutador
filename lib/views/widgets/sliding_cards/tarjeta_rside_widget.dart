@@ -1,3 +1,4 @@
+import 'package:enrutador/utilities/number_fun.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:line_icons/line_icons.dart';
@@ -129,6 +130,29 @@ class _TarjetaRsideWidgetState extends State<TarjetaRsideWidget> {
               iconSize: provider.contacto?.id == null ? 22.sp : 18.sp,
               onPressed: () async {
                 if (provider.contacto?.id == null) {
+                  if (provider.DeSelect != null) {
+                    final denue = provider.DeSelect!;
+                    final calle = denue.calle.isNotEmpty
+                        ? denue.calle
+                        : "Domicilio conocido";
+                    final ext =
+                        denue.numExterior.isNotEmpty ? denue.numExterior : "Ø";
+                    final colonia = denue.colonia.isNotEmpty
+                        ? denue.colonia
+                        : "Sin Colonia";
+                    final cp = denue.cp.isNotEmpty ? denue.cp : "Ø";
+                    final tel = int.tryParse(
+                        NumberFun.formatNumberWithLada(denue.telefono));
+
+                    provider.contacto = provider.contacto!.copyWith(
+                        descripcion:
+                            "${denue.claseActividad.isNotEmpty ? denue.claseActividad : null} - ${denue.nombre.isNotEmpty ? denue.nombre : null}",
+                        numero: tel,
+                        numeroFecha: tel != null ? DateTime.now() : null,
+                        domicilio:
+                            "C. $calle, int: S/n y ext: $ext, entre cruz. 1: Ø x cruz. 2: Ø, Colonia: $colonia, CP: $cp.",
+                        fechaDomicilio: DateTime.now());
+                  }
                   await ContactoController.insert(provider.contacto!);
                   provider.marker = null;
                   provider.contacto = await ContactoController.getItem(

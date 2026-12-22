@@ -15,7 +15,7 @@ dependencies:
   badges: 4.0.1
   cloud_firestore: ^7.0.0
   connectivity_plus: 7.3.1
-  country_flags: ^4.1.2
+  country_flags: 4.2.0
   cupertino_icons: 2.0.0
   dynamic_background: 0.6.0
   expansion_tile_card: ^3.0.0
@@ -30,11 +30,11 @@ dependencies:
     sdk: flutter
   flutter_barcode_scanner_plus: ^3.0.15
   flutter_doc_scanner: 0.0.21
-  flutter_dotenv: ^6.0.1
+  flutter_dotenv: 6.0.2
   flutter_image_compress: 2.5.1
   flutter_launcher_icons: ^0.14.4
   flutter_libphonenumber: 2.8.4
-  flutter_local_notifications: ^23.0.4
+  flutter_local_notifications: 23.2.0
   flutter_localizations:
     sdk: flutter
   flutter_map: ^8.4.0
@@ -44,7 +44,7 @@ dependencies:
   flutter_map_math: ^0.2.4
   flutter_map_tile_caching: ^10.1.1
   flutter_material_color_picker: ^1.2.0
-  flutter_pdfview: ^1.4.5
+  flutter_pdfview: 2.1.1
   flutter_phone_direct_caller: ^2.2.1
   flutter_slidable: 5.2.0
   flutter_slider_drawer: ^3.0.2
@@ -69,15 +69,15 @@ dependencies:
   material_ui: any
   oktoast: ^3.4.0
   open_location_code: ^1.0.1
-  open_route_service: 1.2.9
+  open_route_service: ^1.2.10
   overflow_text_animated: ^0.0.6
   package_info_plus: 10.2.2
   pasteboard: ^0.6.2
   path: ^1.9.1
   path_provider: ^2.1.6
-  pdf: 3.13.1
-  permission_handler: 11.3.1
-  phone_numbers_parser: ^9.0.28
+  pdf: ^3.14.0
+  permission_handler: ^13.1.1
+  phone_numbers_parser: 9.2.6
   phone_state: ^4.0.1
   photo_view: ^0.15.0
   pinput: ^6.0.2
@@ -91,7 +91,7 @@ dependencies:
   sliding_up_panel: ^2.0.0+1
   smooth_page_indicator: ^3.0.0
   smooth_sheets: ^1.4.0
-  sqflite: ^2.4.4+2
+  sqflite: 2.4.8
   sticky_grouped_list: ^3.1.0
   substring_highlight: ^1.0.33
   timelines_plus: 2.0.1
@@ -100,7 +100,7 @@ dependencies:
   what3words: ^3.2.0
   whatsapp_unilink: ^2.1.0
   widgets_to_image: ^2.0.1
-  xml: ^7.1.0
+  xml: 7.2.0
 dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:

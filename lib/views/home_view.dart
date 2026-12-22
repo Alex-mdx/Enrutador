@@ -2,8 +2,9 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:enrutador/controllers/contacto_controller.dart';
 import 'package:enrutador/controllers/fireController/fire_constants.dart';
-import 'package:enrutador/controllers/fireController/tip_fire.dart';
+import 'package:enrutador/controllers/tracking_controller.dart';
 import 'package:enrutador/models/contacto_model.dart';
+import 'package:enrutador/models/tracking_model.dart';
 import 'package:enrutador/utilities/main_provider.dart';
 import 'package:enrutador/utilities/permisos.dart';
 import 'package:enrutador/utilities/preferences.dart';
@@ -22,6 +23,7 @@ import 'package:flutter_slider_drawer/flutter_slider_drawer.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:oktoast/oktoast.dart';
 import 'package:open_location_code/open_location_code.dart';
 import 'package:provider/provider.dart';
 import 'package:rive_animated_icon/rive_animated_icon.dart';
@@ -78,7 +80,8 @@ class _HomeViewState extends State<HomeView> {
                               provider.cargaDatos = true;
                               provider.cargaLenght = placemarks.length;
                               for (var element in placemarks) {
-                                var cont = ContactoModelo(id: null,
+                                var cont = ContactoModelo(
+                                    id: null,
                                     nombreCompleto: null,
                                     descripcion:
                                         "${element["descripcion"]} - ${element["nombre"]}",
@@ -253,12 +256,19 @@ class PaginadoState extends State<Paginado> {
       _notificationTimer!.cancel();
       _notificationTimer = null;
     } else {
-      _notificationTimer = Timer.periodic(
-          const Duration(minutes: kDebugMode ? 1 : 5), (timer) async {
+      _notificationTimer =
+          Timer.periodic(const Duration(seconds: 10), (timer) async {
         if (widget.provider.internet && widget.provider.usuario != null) {
-          await TipFire.findTips(
-              empleadoId: widget.provider.usuario!.empleadoId!.toString(),
-              abierto: false);
+          if (Preferences.tracking) {
+            var track = TrackingModel(
+                empleadoId: Preferences.empleadoIdVis,
+                lat: widget.provider.local?.latitude ?? 0,
+                long: widget.provider.local?.longitude ?? 0);
+            await TrackingController.insert(track);
+            if (kDebugMode) {
+              showToast("Ingreso trackeo");
+            }
+          }
         }
       });
     }

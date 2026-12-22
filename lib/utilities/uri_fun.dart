@@ -82,20 +82,6 @@ class UriFun {
         provider.cargaDatos = true;
         Map<String, dynamic> datas = jsonDecode(content.toString());
 
-        if (datas.containsKey("cartera")) {
-          final directory = await getApplicationDocumentsDirectory();
-          final fileName = "cartera.json";
-          final file = File('${directory.path}/$fileName');
-
-          await file.writeAsString(jsonEncode(datas));
-          showToast("Cartera guardada como archivo");
-
-          provider.cargaDatos = false;
-          provider.cargaLenght = 0;
-          provider.cargaProgress = 0;
-          return;
-        }
-
         for (var clave in datas.keys) {
           switch (clave) {
             case "contactos":

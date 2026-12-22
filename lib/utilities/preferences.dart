@@ -122,6 +122,9 @@ class Preferences {
   static bool get visitados => _preferences?.getBool('visitados') ?? false;
   static set visitados(bool value) => _preferences?.setBool('visitados', value);
 
+  static bool get tracking => _preferences?.getBool('tracking') ?? false;
+  static set tracking(bool value) => _preferences?.setBool('tracking', value);
+
   //*Preferencias
   static String get mapa => _preferences?.getString('mapa') ?? "";
   static set mapa(String value) => _preferences?.setString('mapa', value);

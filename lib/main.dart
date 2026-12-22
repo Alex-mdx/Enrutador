@@ -69,11 +69,6 @@ Future<void> main() async {
           onDidReceiveNotificationResponse: (NotificationResponse response) {
             debugPrint("Notificación presionada: ${response.payload}");
           });
-
-      final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
-          flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin>();
-      await androidImplementation?.requestNotificationsPermission();
     } catch (e) {
       debugPrint('Notificaciones falló (no crítico): $e');
     }

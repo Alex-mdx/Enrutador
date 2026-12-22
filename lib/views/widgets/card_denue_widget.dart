@@ -29,7 +29,7 @@ class CardDenueWidget extends StatelessWidget {
             leading: CircleAvatar(
                 backgroundColor: ThemaMain.green.withValues(alpha: 0.15),
                 child: Icon(Icons.store_mall_directory_outlined,
-                    color: ThemaMain.green, size: 18.sp)),
+                    color: ThemaMain.green, size: 20.sp)),
             title: SubstringHighlight(
                 text: denue.nombre.isNotEmpty ? denue.nombre : "Sin nombre",
                 term: entrada,
@@ -61,7 +61,8 @@ class CardDenueWidget extends StatelessWidget {
                         child: Text(direccion,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: 13.sp))),
+                            style: TextStyle(
+                                fontSize: 14.sp, fontWeight: FontWeight.bold))),
                   if (denue.telefono.isNotEmpty)
                     Padding(
                         padding: EdgeInsets.only(top: .2.h),
@@ -71,7 +72,7 @@ class CardDenueWidget extends StatelessWidget {
                           SizedBox(width: 1.w),
                           Text(denue.telefono,
                               style: TextStyle(
-                                  fontSize: 13.sp, fontWeight: FontWeight.w500))
+                                  fontSize: 14.sp, fontWeight: FontWeight.w500))
                         ]))
                 ]),
             trailing: Icon(Icons.arrow_forward_ios,
