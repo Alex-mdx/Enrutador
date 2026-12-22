@@ -235,29 +235,15 @@ class PaginadoState extends State<Paginado> {
       }
     });
     widget.provider.logeo();
-    Permisos.determinePosition();
     Permisos.phone();
-
-    _positionSubscription =
-        Geolocator.getPositionStream(locationSettings: locationSettings).listen(
-            (Position? position) {
-      widget.provider.local = position;
-      if (widget.provider.mapSeguir) {
-        widget.provider.animaMap.centerOnPoint(
-            LatLng(widget.provider.local?.latitude ?? 0,
-                widget.provider.local?.longitude ?? 0),
-            duration: const Duration(milliseconds: 10));
-      }
-    }, onError: (e) {
-      debugPrint("Error en stream de ubicación: $e");
-    });
+    _initLocation();
     initDeepLinks();
     if (_notificationTimer != null && _notificationTimer!.isActive) {
       _notificationTimer!.cancel();
       _notificationTimer = null;
     } else {
       _notificationTimer =
-          Timer.periodic(const Duration(seconds: 10), (timer) async {
+          Timer.periodic(const Duration(seconds: kDebugMode ? 10: 60), (timer) async {
         if (widget.provider.internet && widget.provider.usuario != null) {
           if (Preferences.tracking) {
             var track = TrackingModel(
@@ -271,6 +257,33 @@ class PaginadoState extends State<Paginado> {
           }
         }
       });
+    }
+  }
+
+  Future<void> _initLocation() async {
+    try {
+      await Permisos.determinePosition();
+      if (!mounted) return;
+      widget.provider.local ??= await Geolocator.getLastKnownPosition();
+      final current =
+          await Geolocator.getCurrentPosition(locationSettings: locationSettings);
+      if (!mounted) return;
+      widget.provider.local = current;
+      _positionSubscription =
+          Geolocator.getPositionStream(locationSettings: locationSettings)
+              .listen((Position? position) {
+        widget.provider.local = position;
+        if (widget.provider.mapSeguir) {
+          widget.provider.animaMap.centerOnPoint(
+              LatLng(widget.provider.local?.latitude ?? 0,
+                  widget.provider.local?.longitude ?? 0),
+              duration: const Duration(milliseconds: 10));
+        }
+      }, onError: (e) {
+        debugPrint("Error en stream de ubicación: $e");
+      });
+    } catch (e) {
+      debugPrint("Error al inicializar ubicación: $e");
     }
   }
 

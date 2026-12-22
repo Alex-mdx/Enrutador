@@ -147,7 +147,7 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                               context: context,
                                               builder: (context) => DialogSend(
                                                   entradaTexto: widget
-                                                      .contacto?.nombreCompleto,
+                                                      .contacto?.nombreCompleto,secEntrada: widget.contacto?.descripcion,
                                                   sec: true,
                                                   fun: (p0, p1) async {
                                                     var newModel = widget
@@ -161,7 +161,7 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                                                 Textos
                                                                     .normalizar(
                                                                         p0 ??
-                                                                            ""));
+                                                                            ""),descripcion: p1);
                                                     await ContactoController
                                                         .update(newModel!);
                                                     funcion(contacto: newModel);
@@ -187,7 +187,7 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                                   TextSpan(
                                                       text:
                                                           "\n${widget.contacto!.descripcion}",
-                                                      style: TextStyle(
+                                                      style: TextStyle(color: ThemaMain.darkGrey,
                                                           fontSize: 15.sp,
                                                           fontStyle:
                                                               FontStyle.italic,
@@ -207,7 +207,7 @@ class _TarjetaContactoDetalleState extends State<TarjetaContactoDetalle> {
                                               TextSpan(
                                                   text:
                                                       "\n${widget.contacto!.descripcion}",
-                                                  style: TextStyle(
+                                                  style: TextStyle(color: ThemaMain.darkGrey,
                                                       fontSize: 15.sp,
                                                       fontStyle:
                                                           FontStyle.italic,

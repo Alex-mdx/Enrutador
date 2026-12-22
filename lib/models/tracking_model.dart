@@ -24,8 +24,8 @@ class TrackingModel {
 
   factory TrackingModel.fromJson(Map<String, dynamic> json) => TrackingModel(
       empleadoId: json["empleado_id"],
-      lat: double.tryParse(json["latitud"]?.toString() ?? "0") ?? 0.0,
-      long: double.tryParse(json["longitud"]?.toString() ?? "0") ?? 0.0,
+      lat: double.tryParse(json["lat"]?.toString() ?? "0") ?? 0.0,
+      long: double.tryParse(json["long"]?.toString() ?? "0") ?? 0.0,
       time: Textos.parseoDateFire(json["time"]) ?? DateTime.timestamp());
 
   Map<String, dynamic> toFire() => {

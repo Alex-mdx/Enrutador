@@ -1,4 +1,6 @@
 import 'package:enrutador/utilities/number_fun.dart';
+import 'package:enrutador/utilities/preferences.dart';
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:line_icons/line_icons.dart';
@@ -142,7 +144,12 @@ class _TarjetaRsideWidgetState extends State<TarjetaRsideWidget> {
                         : "Sin Colonia";
                     final cp = denue.cp.isNotEmpty ? denue.cp : "Ø";
                     final tel = int.tryParse(
-                        NumberFun.formatNumberWithLada(denue.telefono));
+                                NumberFun.formatNumber(denue.telefono)
+                                    .removeAllWhitespace) ==
+                            null
+                        ? null
+                        : int.tryParse(
+                            "${Preferences.lada}${NumberFun.formatNumber(denue.telefono).removeAllWhitespace}");
 
                     provider.contacto = provider.contacto!.copyWith(
                         descripcion:

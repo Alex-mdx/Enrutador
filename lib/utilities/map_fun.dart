@@ -64,18 +64,6 @@ class MapFun {
         {'api': '1', 'query': ubicacionCompleta});
   }
 
-/* void main() {
-  // 1. Ejemplo con Plus Code corto + localidad
-  final urlCorta = generarLinkPlusCode('2CF8+9V', localidad: 'Mérida, Yucatán');
-  print(urlCorta.toString());
-  // Salida: https://://google.com/maps/search/?api=1&query=2CF8%2B9V+M%C3%A9rida%2C+Yucat%C3%A1n
-
-  // 2. Ejemplo con Plus Code global (sin localidad)
-  final urlGlobal = generarLinkPlusCode('76GJ2CF8+9V');
-  print(urlGlobal.toString());
-  // Salida: https://://google.com/maps/search/?api=1&query=76GJ2CF8%2B9V
-} */
-
   // Versión optimizada que devuelve solo el índice del punto más cercano
   static ContactoModelo? puntoMasCercano(
       double originLat, double originLon, List<ContactoModelo> points) {
