@@ -57,8 +57,9 @@ class Permisos {
     return permission;
   }
 
-  static LocationSettings location() {
+  static LocationSettings location({bool? enableForegroundService}) {
 // Definimos la configuración de alta precisión
+    final useForeground = enableForegroundService ?? Preferences.tracking;
     LocationSettings locationSettings;
 
     if (defaultTargetPlatform == TargetPlatform.android) {
@@ -66,7 +67,16 @@ class Permisos {
           accuracy: LocationAccuracy.bestForNavigation,
           distanceFilter: 0,
           forceLocationManager: false,
-          intervalDuration: const Duration(milliseconds: 1000));
+          intervalDuration: const Duration(milliseconds: 1000),
+          foregroundNotificationConfig: useForeground
+              ? const ForegroundNotificationConfig(
+                  notificationText:
+                      "Enrutador está registrando tu ubicación en segundo plano.",
+                  notificationTitle: "Tracking activo",
+                  enableWakeLock: true,
+                  setOngoing: true,
+                )
+              : null);
     } else if (defaultTargetPlatform == TargetPlatform.iOS ||
         defaultTargetPlatform == TargetPlatform.macOS) {
       locationSettings = AppleSettings(
@@ -74,6 +84,7 @@ class Permisos {
           activityType: ActivityType.automotiveNavigation,
           distanceFilter: 0,
           pauseLocationUpdatesAutomatically: false,
+          allowBackgroundLocationUpdates: useForeground,
           showBackgroundLocationIndicator: true);
     } else {
       locationSettings = const LocationSettings(

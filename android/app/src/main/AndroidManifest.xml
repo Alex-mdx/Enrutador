@@ -101,11 +101,11 @@
         </receiver>
 
 
-        <!-- Asegurar que el servicio de ubicación en segundo plano se detenga al cerrar la app de la barra de tareas -->
+        <!-- Permitir que el servicio de ubicación en segundo plano continúe al cerrar la app mientras tracking esté activo -->
         <service
             android:name="com.baseflow.geolocator.GeolocatorPlayServices"
             android:foregroundServiceType="location"
-            android:stopWithTask="true"
+            android:stopWithTask="false"
             tools:replace="android:stopWithTask"
             android:exported="false" />
 

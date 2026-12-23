@@ -238,25 +238,43 @@ class PaginadoState extends State<Paginado> {
     Permisos.phone();
     _initLocation();
     initDeepLinks();
-    if (_notificationTimer != null && _notificationTimer!.isActive) {
-      _notificationTimer!.cancel();
-      _notificationTimer = null;
-    } else {
-      _notificationTimer =
-          Timer.periodic(const Duration(seconds: kDebugMode ? 10: 60), (timer) async {
-        if (widget.provider.internet && widget.provider.usuario != null) {
-          if (Preferences.tracking) {
-            var track = TrackingModel(
-                empleadoId: Preferences.empleadoIdVis,
-                lat: widget.provider.local?.latitude ?? 0,
-                long: widget.provider.local?.longitude ?? 0);
-            await TrackingController.insert(track);
-            if (kDebugMode) {
-              showToast("Ingreso trackeo");
-            }
-          }
-        }
-      });
+    _startTrackingTimer();
+  }
+
+  DateTime? _lastTrackingSave;
+  static const Duration _trackingInterval =
+      Duration(seconds: kDebugMode ? 10 : 60);
+
+  void _startTrackingTimer() {
+    _notificationTimer?.cancel();
+    _notificationTimer = Timer.periodic(_trackingInterval, (timer) async {
+      await _saveTrackingPoint();
+    });
+  }
+
+  Future<void> _saveTrackingPoint({Position? position}) async {
+    if (!Preferences.tracking) return;
+    if (widget.provider.usuario == null) return;
+
+    final now = DateTime.now();
+    if (_lastTrackingSave != null &&
+        now.difference(_lastTrackingSave!) < _trackingInterval) {
+      return;
+    }
+
+    Position? pos = position ?? widget.provider.local;
+    pos ??= await Geolocator.getLastKnownPosition();
+    if (pos == null || (pos.latitude == 0 && pos.longitude == 0)) return;
+
+    _lastTrackingSave = now;
+    final track = TrackingModel(
+      empleadoId: Preferences.empleadoIdVis,
+      lat: pos.latitude,
+      long: pos.longitude,
+    );
+    await TrackingController.insert(track);
+    if (kDebugMode) {
+      showToast("Ingreso trackeo");
     }
   }
 
@@ -269,10 +287,14 @@ class PaginadoState extends State<Paginado> {
           await Geolocator.getCurrentPosition(locationSettings: locationSettings);
       if (!mounted) return;
       widget.provider.local = current;
+      _positionSubscription?.cancel();
       _positionSubscription =
           Geolocator.getPositionStream(locationSettings: locationSettings)
               .listen((Position? position) {
         widget.provider.local = position;
+        if (Preferences.tracking && position != null) {
+          _saveTrackingPoint(position: position);
+        }
         if (widget.provider.mapSeguir) {
           widget.provider.animaMap.centerOnPoint(
               LatLng(widget.provider.local?.latitude ?? 0,
